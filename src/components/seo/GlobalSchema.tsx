@@ -9,7 +9,6 @@ import {
   CONTACT_PHONE_ALT_CLEAN,
   CONTACT_EMAIL,
   ADDRESS,
-  GEO,
   SOCIAL_LINKS,
   GBP_URL,
   VERIFIED_CONTRIBUTORS,
@@ -47,7 +46,7 @@ export default function GlobalSchema() {
           height: 60,
         },
         description:
-          'BizDevelopment (operating as Bizleap Development) is the website, custom software, mobile application, and e-commerce engineering division headquartered in Nagpur, Maharashtra.',
+          'Bizleap Development (BizDevelopment) is the website, custom software, mobile application, and e-commerce engineering division of Bizleap INC, located in Nagpur, Maharashtra.',
         parentOrganization: {
           '@type': 'Organization',
           '@id': SOCIAL_LINKS.parentOrgId,
@@ -125,7 +124,7 @@ export default function GlobalSchema() {
           SOCIAL_LINKS.linkedin,
           ...(GBP_URL ? [GBP_URL] : []),
         ],
-        hasMap: `https://www.google.com/maps/search/?api=1&query=${GEO.latitude},${GEO.longitude}`,
+        ...(GBP_URL ? { hasMap: GBP_URL } : {}),
         address: {
           '@type': 'PostalAddress',
           streetAddress: ADDRESS.streetAddress,
@@ -134,19 +133,6 @@ export default function GlobalSchema() {
           postalCode: ADDRESS.postalCode,
           addressCountry: ADDRESS.addressCountry,
         },
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: GEO.latitude,
-          longitude: GEO.longitude,
-        },
-        openingHoursSpecification: [
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-            opens: '09:00',
-            closes: '21:00',
-          },
-        ],
         areaServed: [
           { '@type': 'City', name: 'Nagpur' },
           { '@type': 'City', name: 'Wardha' },

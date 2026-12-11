@@ -3,10 +3,10 @@ export const SITE_URL = 'https://www.bizdevelopment.in';
 
 export const WEBSITE_NAME = 'BizDevelopment';
 export const SITE_NAME = 'BizDevelopment';
-export const BRAND_NAME = 'BizDevelopment';
-export const BRAND_SUBTITLE = 'by Bizleap';
+export const BRAND_NAME = 'Bizleap Development';
+export const BRAND_SUBTITLE = 'by Bizleap INC';
 export const ALT_BRAND_NAME = 'Bizleap Development';
-export const LEGAL_NAME = 'BizLeap India Pvt. Ltd.';
+export const LEGAL_NAME = 'Bizleap INC';
 
 export const CONTACT_PHONE = '+91 70970 95152';
 export const CONTACT_PHONE_CLEAN = '+917097095152';
@@ -18,20 +18,14 @@ export const WHATSAPP_URL = 'https://wa.me/918128121004';
 export const CONTACT_EMAIL = 'bizleapinc@gmail.com';
 
 export const ADDRESS = {
-  streetAddress: '2, Wardha Rd, Near Sai Mandir, Sawarkar Nagar, Gajanan Nagar',
+  streetAddress: '2, Wardha Rd, Opposite Sai Mandir, Sawarkar Nagar, Gajanan Nagar',
   addressLocality: 'Nagpur',
   addressRegion: 'Maharashtra',
   postalCode: '440015',
   addressCountry: 'IN',
 };
 
-// Note: Must match the Google Business Profile pin for 2 Wardha Rd, Sawarkar Nagar
-export const GEO = {
-  latitude: '21.107778',
-  longitude: '79.055833',
-};
-
-// TODO(GBP_URL): Add Google Business Profile link once verified, and include in schema sameAs
+// Leave GBP_URL empty until the exact verified Google Business Profile link is provided by owner
 export const GBP_URL = '';
 
 export const SOCIAL_LINKS = {

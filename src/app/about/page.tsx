@@ -15,14 +15,14 @@ import styles from '../services/service-page.module.css';
 export const metadata: Metadata = {
   title: 'About BizDevelopment | Website & App Engineering by Bizleap',
   description:
-    'Learn about BizDevelopment (presented as Bizleap Development), the website, software, and app development division of BizLeap India Pvt. Ltd. in Nagpur.',
+    'Learn about Bizleap Development (BizDevelopment), the website, software, and app development division of Bizleap INC in Nagpur, Maharashtra.',
   alternates: {
     canonical: '/about',
   },
   openGraph: {
     title: 'About BizDevelopment | Website & App Engineering by Bizleap',
     description:
-      'Learn about BizDevelopment (presented as Bizleap Development), the website, software, and app development division of BizLeap India Pvt. Ltd. in Nagpur.',
+      'Learn about Bizleap Development (BizDevelopment), the website, software, and app development division of Bizleap INC in Nagpur, Maharashtra.',
     url: `${SITE_URL}/about`,
     type: 'website',
     siteName: 'BizDevelopment',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'About BizDevelopment | Website & App Engineering by Bizleap',
     description:
-      'Learn about BizDevelopment (presented as Bizleap Development), the website, software, and app development division of BizLeap India Pvt. Ltd. in Nagpur.',
+      'Learn about Bizleap Development (BizDevelopment), the website, software, and app development division of Bizleap INC in Nagpur, Maharashtra.',
   },
 };
 
@@ -91,7 +91,7 @@ export default function AboutPage() {
           <span className={styles.badge}>Our Studio • Nagpur, Maharashtra</span>
           <h1 className={styles.title}>About BizDevelopment</h1>
           <p className={styles.lead}>
-            BizDevelopment (operating as Bizleap Development) is the specialized website, custom software, and mobile application development division affiliated with <strong>{LEGAL_NAME}</strong>, headquartered on Wardha Road in Nagpur. We build scalable digital infrastructure for businesses across Nagpur, Vidarbha, Maharashtra, and India.
+            BizDevelopment (operating as <strong>Bizleap Development</strong>) is the specialized website, custom software, and mobile application development division of <strong>{LEGAL_NAME}</strong>, located at {ADDRESS.streetAddress}, {ADDRESS.addressLocality}, {ADDRESS.addressRegion} {ADDRESS.postalCode}. We build scalable digital infrastructure for businesses across Nagpur, Vidarbha, Maharashtra, and India.
           </p>
         </header>
 

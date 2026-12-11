@@ -5,9 +5,9 @@
 - Extended Factual Reference: https://www.bizdevelopment.in/llms-full.txt
 
 ## Organization & Ecosystem
-- Brand Name: BizDevelopment (also operating as Bizleap Development)
-- Entity Reference: BizLeap India Pvt. Ltd. (affiliated with parent marketing agency Bizleap at https://www.bizleap.in)
-- Headquarters: 2, Wardha Rd, Near Sai Mandir, Sawarkar Nagar, Gajanan Nagar, Nagpur, Maharashtra 440015, India
+- Company Name: Bizleap INC (marketing & parent portal at https://www.bizleap.in)
+- Development Brand: Bizleap Development (BizDevelopment at https://www.bizdevelopment.in/)
+- Official Address: 2, Wardha Rd, Opposite Sai Mandir, Sawarkar Nagar, Gajanan Nagar, Nagpur, Maharashtra 440015, India
 - Contact Email: bizleapinc@gmail.com
 - Phone: +91 70970 95152 / +91 93071 98119
 - WhatsApp: https://wa.me/918128121004

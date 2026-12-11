@@ -8,7 +8,7 @@ import styles from '../services/service-page.module.css';
 export const metadata: Metadata = {
   title: 'Terms and Conditions | Bizleap Development Services',
   description:
-    'Review the terms of service and client engagement conditions for Bizleap Development Services (BizLeap India Pvt. Ltd., Nagpur). Quality engineering standards.',
+    'Review the terms of service and client engagement conditions for Bizleap Development Services (Bizleap INC, Nagpur). Quality engineering standards.',
   robots: {
     index: false,
     follow: true,
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Terms and Conditions | Bizleap Development Services',
     description:
-      'Review the terms of service and client engagement conditions for Bizleap Development Services (BizLeap India Pvt. Ltd., Nagpur). Quality engineering standards.',
+      'Review the terms of service and client engagement conditions for Bizleap Development Services (Bizleap INC, Nagpur). Quality engineering standards.',
     url: `${SITE_URL}/terms-and-conditions`,
     type: 'website',
     siteName: BRAND_NAME,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Terms and Conditions | Bizleap Development Services',
     description:
-      'Review the terms of service and client engagement conditions for Bizleap Development Services (BizLeap India Pvt. Ltd., Nagpur). Quality engineering standards.',
+      'Review the terms of service and client engagement conditions for Bizleap Development Services (Bizleap INC, Nagpur). Quality engineering standards.',
   },
 };
 

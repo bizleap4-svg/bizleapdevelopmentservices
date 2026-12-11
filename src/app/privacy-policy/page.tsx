@@ -8,7 +8,7 @@ import styles from '../services/service-page.module.css';
 export const metadata: Metadata = {
   title: 'Privacy Policy | Bizleap Development Services',
   description:
-    'Read the Privacy Policy of Bizleap Development Services (BizLeap India Pvt. Ltd., Nagpur). Learn how we collect, use, and protect your personal information.',
+    'Read the Privacy Policy of Bizleap Development Services (Bizleap INC, Nagpur). Learn how we collect, use, and protect your personal information.',
   robots: {
     index: false,
     follow: true,
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Privacy Policy | Bizleap Development Services',
     description:
-      'Read the Privacy Policy of Bizleap Development Services (BizLeap India Pvt. Ltd., Nagpur). Learn how we collect, use, and protect your personal information.',
+      'Read the Privacy Policy of Bizleap Development Services (Bizleap INC, Nagpur). Learn how we collect, use, and protect your personal information.',
     url: `${SITE_URL}/privacy-policy`,
     type: 'website',
     siteName: BRAND_NAME,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Privacy Policy | Bizleap Development Services',
     description:
-      'Read the Privacy Policy of Bizleap Development Services (BizLeap India Pvt. Ltd., Nagpur). Learn how we collect, use, and protect your personal information.',
+      'Read the Privacy Policy of Bizleap Development Services (Bizleap INC, Nagpur). Learn how we collect, use, and protect your personal information.',
   },
 };
 
