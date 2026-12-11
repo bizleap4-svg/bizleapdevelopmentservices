@@ -73,31 +73,31 @@ export function getCaseStudyDescription(project: PortfolioProject): string {
     case 'suko':
       return 'Case study for SUKO (Corporate Apparel). React e-commerce platform with product catalogs, persistent cart drawer, and checkout engineered by BizDevelopment.';
     case 'rajwadi':
-      return 'Case study for Rajwadi (Ethnic Wear and Traditional Apparel). High-performance e-commerce platform, checkout flows, and mobile UI by BizDevelopment.';
+      return 'Case study for Rajwadi (Ethnic Wear and Traditional Apparel). Next.js e-commerce storefront with product collections and mobile UI by BizDevelopment.';
     case 'asma':
       return 'Case study for ASMA (Professional Education). Educational website with course curriculum pages, gallery, and student inquiry funnels by BizDevelopment.';
     case 'binous':
       return 'Case study for BINOUS (Fitness, Training and Nutrition). High-energy fitness web platform with Stripe payment integration engineered by BizDevelopment.';
     case 'shutter-school':
-      return 'Case study for Shutter School (Creative Education and Media Arts). Ed-tech learning portal with video streaming integration engineered by BizDevelopment.';
+      return 'Case study for Shutter School (Photography and Media Academy). Vite web platform with course details, video showcases, and inquiry forms by BizDevelopment.';
     case 'chemora':
       return 'Case study for Chemora (Chemical Formulations). Corporate website with industrial product catalog and inquiry forms engineered by BizDevelopment in Nagpur.';
     case 'urban-taxi':
-      return 'Case study for URBAN TAXI (Transport, Mobility and Fleet Logistics). Fleet logistics web application with route inquiry forms by BizDevelopment in Nagpur.';
+      return 'Case study for URBAN TAXI (Transport, Mobility and Fleet Logistics). Vite web platform featuring vehicle choices and route inquiry forms by BizDevelopment.';
     case 'art-interiorz':
       return 'Case study for Art Interiorz (Interior Design). Portfolio platform with interactive cost calculators and consultation booking forms by BizDevelopment.';
     case 'mysa':
-      return 'Case study for MYSA (Haute Couture and Luxury Fashion). Premium digital storefront and bespoke interaction design engineered by BizDevelopment in Nagpur.';
+      return 'Case study for MYSA. Vite frontend web experience featuring responsive layouts, structured content, and consultation inquiry UI by BizDevelopment.';
     case 'wealth-acumen':
-      return 'Case study for Wealth Acumen (Wealth Management). Secure financial services web platform and confidential consultation booking by BizDevelopment in Nagpur.';
+      return 'Case study for Wealth Acumen (Wealth Management). Vite financial services website featuring advisory overviews and consultation inquiries by BizDevelopment.';
     case 'oswal-jewellers':
-      return 'Case study for Oswal Jewellers (Fine Jewellery Retail). Opulent fine jewellery e-commerce catalogue and quote request system by BizDevelopment in Nagpur.';
+      return 'Case study for Oswal Jewellers (Fine Jewellery Retail). Vite digital catalogue featuring collections, quote inquiries, and visit scheduling by BizDevelopment.';
     case 'taubys':
-      return 'Case study for Taubys (Artisanal Bakery and Dining). Food ordering and bakery e-commerce experience with visual menus and scheduling by BizDevelopment.';
+      return 'Case study for Taubys (Artisanal Bakery and Dining). Next.js bakery web storefront with visual menus, product views, and order inquiries by BizDevelopment.';
     case 'mmm-hotels':
-      return 'Case study for MMM Hotels (Hospitality and Luxury Hotels). Conversion-oriented hotel web platform with room gallery tours and booking by BizDevelopment.';
+      return 'Case study for MMM Hotels (Hospitality and Hotels). Next.js hotel web platform presenting room gallery views, amenities, and inquiry forms by BizDevelopment.';
     case 'miles-along-smiles':
-      return 'Case study for Miles Along Smiles (Healthcare and Dental Care). Interactive clinic web application with automated booking workflows by BizDevelopment.';
+      return 'Case study for Miles Along Smiles (Healthcare and Dental Care). Clinic web presence with treatment overviews and consultation inquiry forms by BizDevelopment.';
     case 'form-6':
       return 'Case study for Form 6 (Superfood and Dietary Nutrition). Web platform featuring product bundles, wellness guides, and subscription orders by BizDevelopment.';
     case 'genekon':
