@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
+import AeoQuickAnswer from '@/components/seo/AeoQuickAnswer';
 import { PORTFOLIO_PROJECTS, PortfolioProject } from '@/data/portfolio';
 import { SITE_URL, SITE_NAME, BRAND_NAME, VERIFIED_CONTRIBUTORS } from '@/config/site';
 import { ArrowLeft, Layers, Building2, Briefcase, ExternalLink, ArrowRight } from 'lucide-react';
@@ -158,6 +159,15 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   }
 
   const isPraveerVerifiedProject = ['miraya', 'suko', 'chemora'].includes(project.slug);
+  const isCodeRepoVerifiedProject = [
+    'miraya',
+    'suko',
+    'asma',
+    'form-6',
+    'genekon',
+    'chemora',
+    'art-interiorz',
+  ].includes(project.slug);
 
   const creativeWorkSchema = {
     '@context': 'https://schema.org',
@@ -297,12 +307,32 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             width={1920}
             height={1080}
             style={{ width: '100%', height: 'auto', display: 'block' }}
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="(max-width: 1024px) 100vw, 1000px"
           />
         </div>
 
         <article className={serviceStyles.bodyContent}>
+          {isCodeRepoVerifiedProject && project.solution ? (
+            <AeoQuickAnswer
+              question={`What Did BizDevelopment Build for ${project.name}?`}
+              answer={project.solution}
+              table={{
+                caption: `Verified project architecture facts for ${project.client}`,
+                headers: ['Project Attribute', 'Verified Detail'],
+                rows: [
+                  ['Client Organization', project.client],
+                  ['Industry Sector', project.industry],
+                  ['Primary Engineering Service', project.primaryService.title],
+                  [
+                    'Verified Technology Stack',
+                    (project.techStack && project.techStack.length > 0 ? project.techStack : project.stack).join(', '),
+                  ],
+                ],
+              }}
+            />
+          ) : null}
           {/* What Was Built - Render ONLY if provided */}
           {project.solution ? (
             <>
@@ -401,6 +431,29 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             >
               Explore {project.primaryService.title} <ArrowRight size={16} />
             </Link>
+            {isPraveerVerifiedProject && (
+              <p style={{ margin: '1.15rem 0 0', paddingTop: '1rem', borderTop: '1px solid #ececec', fontSize: '0.9rem', color: '#444' }}>
+                Verified technical contribution:{' '}
+                <a
+                  href={VERIFIED_CONTRIBUTORS.praveer.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}
+                >
+                  {VERIFIED_CONTRIBUTORS.praveer.name}
+                </a>{' '}
+                (
+                <a
+                  href="https://www.bizleap.in/authors/praveer-tarudkar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: '#111', textDecoration: 'underline' }}
+                >
+                  official Bizleap profile
+                </a>
+                ).
+              </p>
+            )}
           </div>
 
           <div className={serviceStyles.ctaRow} style={{ marginTop: '2.5rem', borderTop: '1px solid #eaeaea', paddingTop: '2.5rem' }}>

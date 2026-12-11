@@ -57,6 +57,10 @@ const softwareFaqs: FAQ[] = [
     question: 'Who owns the source code and database schema after delivery?',
     answer: 'Upon project completion and final milestone settlement, the client owns the full source code repository, relational database schema migrations, and API documentation cleanly with zero vendor lock-in.',
   },
+  {
+    question: 'How long does custom software development take from scoping to release?',
+    answer: 'Focused operational portals, quoting tools, and SaaS MVPs typically deliver their initial production release in 5 to 10+ weeks depending on role complexity, relational database entities, and third-party API integrations. Larger systems ship in iterative two-week milestone sprints.',
+  },
 ];
 
 export default function SoftwareDevelopmentNagpurPage() {
