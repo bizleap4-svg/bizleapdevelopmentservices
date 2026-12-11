@@ -4,8 +4,9 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import FAQSection, { FAQ } from '@/components/ui/FAQSection';
+import ProjectsWeBuilt from '@/components/services/ProjectsWeBuilt';
+import AeoQuickAnswer from '@/components/seo/AeoQuickAnswer';
 import { SITE_URL, SITE_NAME, BRAND_NAME, SOCIAL_LINKS } from '@/config/site';
-import { ArrowRight, Code2, Server, Zap, Shield, Database, Cloud, RefreshCw, Cpu } from 'lucide-react';
 import styles from '../service-page.module.css';
 
 export const metadata: Metadata = {
@@ -64,6 +65,7 @@ export default function NextJsDevelopmentPage() {
     '@type': 'Service',
     '@id': `${SITE_URL}/services/nextjs-development#service`,
     name: 'Next.js Development Company',
+    url: `${SITE_URL}/services/nextjs-development`,
     serviceType: 'Next.js Web Application Development',
     provider: {
       '@type': 'Organization',
@@ -71,10 +73,12 @@ export default function NextJsDevelopmentPage() {
       name: SITE_NAME,
       url: `${SITE_URL}/`,
     },
-    areaServed: {
-      '@type': 'Country',
-      name: 'India',
-    },
+    areaServed: [
+      { '@type': 'City', name: 'Nagpur' },
+      { '@type': 'AdministrativeArea', name: 'Vidarbha' },
+      { '@type': 'State', name: 'Maharashtra' },
+      { '@type': 'Country', name: 'India' },
+    ],
     description:
       'Enterprise Next.js web application development, App Router engineering, React Server Components, and WordPress-to-Next.js migrations in Nagpur, India.',
   };
@@ -101,7 +105,7 @@ export default function NextJsDevelopmentPage() {
             Bizleap Development is a specialized Next.js engineering studio. We architect blazingly fast web applications, enterprise platforms, and headless e-commerce storefronts using the Next.js App Router, React Server Components (RSC), and edge cloud computing.
           </p>
           <div className={styles.ctaRow}>
-            <Link href="/contact" className={styles.primaryCta}>
+            <Link href="/contact?service=nextjs-engineering" className={styles.primaryCta}>
               Discuss Your Next.js Architecture
             </Link>
             <Link href="/work" className={styles.secondaryCta}>
@@ -111,6 +115,20 @@ export default function NextJsDevelopmentPage() {
         </header>
 
         <article className={styles.bodyContent}>
+          <AeoQuickAnswer
+            question="When Should You Use Next.js SSG, SSR, or Client Rendering?"
+            answer="Use Next.js Static Generation (SSG) for marketing, service, and case-study routes that require fast initial paint and clean search indexing; Server-Side Rendering (SSR) for dynamic search/inventory pricing; and Client Components for interactive calculators or authenticated dashboards. BizDevelopment ships verified Next.js applications including MIRAYA, Chemora, and Genekon."
+            table={{
+              caption: 'Next.js Rendering Architectures Compared by SEO and Data Freshness',
+              headers: ['Rendering Mode', 'HTML Availability to Crawlers', 'Ideal Business Application'],
+              rows: [
+                ['Static Site Generation (SSG)', 'Complete pre-built HTML served from edge cache instantly', 'Corporate portals, service pages, case studies (highest CWV stability)'],
+                ['Server-Side Rendering (SSR)', 'Complete per-request HTML with fresh backend data', 'Live stock catalogs, search filters, dynamic personalized pricing'],
+                ['Client-Side Rendering (CSR)', 'Interactive post-hydration controls without bloating SEO text', 'Authenticated admin panels, interactive cost calculators, cart state'],
+              ],
+            }}
+          />
+
           <h2>Why Next.js Is the Gold Standard for Production Web Applications</h2>
           <p>
             For years, development teams faced a difficult tradeoff: choose traditional server-rendered frameworks that are fast for search engine crawlers but clunky for interactive user experiences, or choose client-side single-page applications (SPAs) that feel fluid but suffer from heavy JavaScript bundles, slow initial page loads, and fragile SEO indexing.
@@ -125,19 +143,19 @@ export default function NextJsDevelopmentPage() {
           </p>
           <div className={styles.gridCards}>
             <div className={styles.card}>
-              <h4>High-Growth Technology Companies &amp; SaaS</h4>
+              <h3>High-Growth Technology Companies &amp; SaaS</h3>
               <p>Platforms requiring dynamic authenticated customer portals, role-based dashboards, and rapid feature velocity without sacrificing initial load speeds.</p>
             </div>
             <div className={styles.card}>
-              <h4>Headless E-Commerce Retailers</h4>
+              <h3>Headless E-Commerce Retailers</h3>
               <p>Brands decoupling their frontend from Shopify, Medusa, or custom ERPs to achieve sub-second product page loads and bespoke checkout funnels.</p>
             </div>
             <div className={styles.card}>
-              <h4>Enterprises Migrating from Legacy CMS</h4>
+              <h3>Enterprises Migrating from Legacy CMS</h3>
               <p>Corporations upgrading outdated WordPress, Drupal, or PHP codebases onto modern edge-rendered Next.js platforms to eliminate plugin vulnerabilities.</p>
             </div>
             <div className={styles.card}>
-              <h4>High-Traffic Content &amp; Media Portals</h4>
+              <h3>High-Traffic Content &amp; Media Portals</h3>
               <p>Publishers and institutional networks requiring Incremental Static Regeneration (ISR) to serve millions of cached page views with minimal origin server load.</p>
             </div>
           </div>
@@ -170,19 +188,19 @@ export default function NextJsDevelopmentPage() {
           </p>
           <div className={styles.gridCards}>
             <div className={styles.card}>
-              <h4>Core Framework</h4>
+              <h3>Core Framework</h3>
               <p>Next.js 15/16 App Router paired with React 19 and strict TypeScript compiler configurations.</p>
             </div>
             <div className={styles.card}>
-              <h4>Styling Architecture</h4>
+              <h3>Styling Architecture</h3>
               <p>CSS Modules with native scoped selectors and modern CSS variables for zero-runtime styling overhead.</p>
             </div>
             <div className={styles.card}>
-              <h4>Database &amp; ORM</h4>
+              <h3>Database &amp; ORM</h3>
               <p>PostgreSQL and MongoDB integrated via Prisma ORM or Drizzle for type-safe query compilation and migration management.</p>
             </div>
             <div className={styles.card}>
-              <h4>Edge Deployment</h4>
+              <h3>Edge Deployment</h3>
               <p>Global Vercel Edge Network or AWS CloudFront/Lambda@Edge with automated branch previews and continuous integration.</p>
             </div>
           </div>
@@ -199,33 +217,15 @@ export default function NextJsDevelopmentPage() {
             <li><strong>Stage 5 — Production Cloud Deployment:</strong> Configuring custom domain DNS, SSL certificates, edge cache revalidation hooks, and error tracking via Sentry.</li>
           </ul>
 
-          <h2>Selected Next.js Platforms Built by Bizleap Development</h2>
+          <ProjectsWeBuilt slugs={['miraya', 'chemora', 'genekon']} />
+
+          <h2>Next.js Project Scope, Pricing Factors &amp; Delivery</h2>
           <p>
-            Review production Next.js applications engineered and deployed by our team:
+            Next.js engineering investments vary depending on legacy CMS migration scope (301 redirect architecture), custom API or Express backend requirements, authentication roles, and ISR caching setup. Explore typical scope parameters in our{' '}
+            <Link href="/tools/website-cost-calculator" style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}>
+              Web Application Cost Calculator
+            </Link>. We partner with engineering-focused brands from Nagpur, Vidarbha, Pune, Mumbai, and pan-India.
           </p>
-          <div className={styles.gridCards}>
-            <div className={styles.card}>
-              <h4>MIRAYA</h4>
-              <p><strong>Next.js Fashion Commerce:</strong> High-performance e-commerce architecture built with Next.js App Router, CSS Modules, and fluid collection showcases.</p>
-              <Link href="/work/miraya" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', color: '#111', fontWeight: 600, marginTop: '0.75rem', textDecoration: 'underline' }}>
-                View MIRAYA Case Study <ArrowRight size={14} />
-              </Link>
-            </div>
-            <div className={styles.card}>
-              <h4>BINOUS Gym &amp; Lab</h4>
-              <p><strong>Next.js Membership Platform:</strong> High-energy lifestyle web application with Stripe payments, dynamic tier billing, and international subscription flows.</p>
-              <Link href="/work/binous" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', color: '#111', fontWeight: 600, marginTop: '0.75rem', textDecoration: 'underline' }}>
-                View BINOUS Case Study <ArrowRight size={14} />
-              </Link>
-            </div>
-            <div className={styles.card}>
-              <h4>ASMA Training Institute</h4>
-              <p><strong>Next.js Educational Portal:</strong> Fast academic web platform with modular curriculum displays, faculty portfolios, and digital admission inquiry funnels.</p>
-              <Link href="/work/asma" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', color: '#111', fontWeight: 600, marginTop: '0.75rem', textDecoration: 'underline' }}>
-                View ASMA Case Study <ArrowRight size={14} />
-              </Link>
-            </div>
-          </div>
 
           <h2>Explore Related Engineering Disciplines</h2>
           <p>
@@ -236,6 +236,11 @@ export default function NextJsDevelopmentPage() {
               <Link href="/services/website-development-nagpur" style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}>
                 Website Development Company in Nagpur
               </Link> — Custom corporate web platforms, institutional portals, and business sites.
+            </li>
+            <li>
+              <Link href="/services/software-development-nagpur" style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}>
+                Custom Software &amp; SaaS Development in Nagpur
+              </Link> — Express APIs, PostgreSQL databases, and scalable B2B automation backends.
             </li>
             <li>
               <Link href="/services/ecommerce-website-development-nagpur" style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}>
@@ -255,7 +260,7 @@ export default function NextJsDevelopmentPage() {
           </ul>
 
           <div style={{ marginTop: '2.5rem', padding: '1.5rem', background: '#f8f9fa', borderRadius: '12px', border: '1px solid #eaeaea' }}>
-            <h4 style={{ margin: '0 0 0.5rem', fontSize: '1.1rem', fontWeight: 700 }}>Looking for Organic Growth or Paid Acquisition for Your Next.js App?</h4>
+            <h3 style={{ margin: '0 0 0.5rem', fontSize: '1.1rem', fontWeight: 700 }}>Looking for Organic Growth or Paid Acquisition for Your Next.js App?</h3>
             <p style={{ margin: 0, fontSize: '0.925rem', color: '#555', lineHeight: 1.6 }}>
               Bizleap Development specializes strictly in software architecture, web engineering, and cloud deployment. For specialized search marketing, programmatic advertising, and performance marketing campaigns, our clients partner with our sister agency{' '}
               <a 
@@ -270,11 +275,11 @@ export default function NextJsDevelopmentPage() {
           </div>
 
           <div className={styles.ctaRow} style={{ marginTop: '3rem' }}>
-            <Link href="/contact" className={styles.primaryCta}>
+            <Link href="/contact?service=nextjs-engineering" className={styles.primaryCta}>
               Start Your Next.js Architecture Build
             </Link>
-            <Link href="/services" className={styles.secondaryCta}>
-              Explore All Services
+            <Link href="/tools/website-cost-calculator" className={styles.secondaryCta}>
+              Estimate Next.js Budget
             </Link>
           </div>
         </article>

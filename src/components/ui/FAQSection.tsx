@@ -32,7 +32,7 @@ export const defaultHomeFaqs: FAQ[] = [
   },
   {
     question: 'How does Bizleap Development coordinate with digital marketing campaigns?',
-    answer: 'Bizleap Development focuses strictly on web, mobile, and software engineering. For specialized SEO audits, Google Ads management, Meta performance marketing, and creative campaigns, we coordinate seamlessly with our digital marketing partner, BizLeap India Pvt. Ltd. (bizleap.in), ensuring your web platform is technically primed for marketing conversions.',
+    answer: 'Bizleap Development focuses strictly on web, mobile, and software engineering. For specialized SEO audits, Google Ads management, Meta performance marketing, and creative campaigns, we coordinate seamlessly with our parent company Bizleap INC (bizleap.in), ensuring your web platform is technically primed for marketing conversions.',
   },
 ];
 

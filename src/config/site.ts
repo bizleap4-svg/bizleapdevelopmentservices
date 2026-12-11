@@ -3,38 +3,52 @@ export const SITE_URL = 'https://www.bizdevelopment.in';
 
 export const WEBSITE_NAME = 'BizDevelopment';
 export const SITE_NAME = 'BizDevelopment';
-export const BRAND_NAME = 'BizDevelopment';
-export const BRAND_SUBTITLE = 'by Bizleap';
+export const BRAND_NAME = 'Bizleap Development';
+export const BRAND_SUBTITLE = 'by Bizleap INC';
 export const ALT_BRAND_NAME = 'Bizleap Development';
-export const LEGAL_NAME = 'BizLeap India Pvt. Ltd.';
+export const LEGAL_NAME = 'Bizleap INC';
 
 export const CONTACT_PHONE = '+91 70970 95152';
 export const CONTACT_PHONE_CLEAN = '+917097095152';
 export const CONTACT_PHONE_ALT = '+91 93071 98119';
 export const CONTACT_PHONE_ALT_CLEAN = '+919307198119';
+export const WHATSAPP_NUMBER = '918128121004';
+export const WHATSAPP_DISPLAY = '+91 812 812 1004';
+export const WHATSAPP_URL = 'https://wa.me/918128121004';
 export const CONTACT_EMAIL = 'bizleapinc@gmail.com';
 
 export const ADDRESS = {
-  streetAddress: '2, Wardha Rd, Near Sai Mandir, Sawarkar Nagar, Gajanan Nagar',
+  streetAddress: '2, Wardha Rd, Opposite Sai Mandir, Sawarkar Nagar, Gajanan Nagar',
   addressLocality: 'Nagpur',
   addressRegion: 'Maharashtra',
   postalCode: '440015',
   addressCountry: 'IN',
 };
 
-// Note: Must match the Google Business Profile pin for 2 Wardha Rd, Sawarkar Nagar
-export const GEO = {
-  latitude: '21.107778',
-  longitude: '79.055833',
-};
-
-// TODO(GBP_URL): Add Google Business Profile link once verified, and include in schema sameAs
+// Temporarily held empty until Bizleap Development's GBP (/g/11z8bq4fkp) is corrected in the
+// GBP dashboard from Pune / bizleap.in to the confirmed Nagpur address and bizdevelopment.in
 export const GBP_URL = '';
 
 export const SOCIAL_LINKS = {
   marketingPartner: 'https://www.bizleap.in',
+  parentOrgId: 'https://www.bizleap.in/#organization',
   instagram: 'https://www.instagram.com/bizleap.in/reels/',
   linkedin: 'https://www.linkedin.com/company/bizleapinc',
 };
 
 export const BIZLEAP_CONTACT_URL = 'https://www.bizleap.in/contact';
+
+export const VERIFIED_CONTRIBUTORS = {
+  praveer: {
+    id: 'https://praveertarudkar.in/#person',
+    name: 'Praveer Tarudkar',
+    url: 'https://praveertarudkar.in',
+    jobTitle: 'Web Developer & Performance Marketer',
+    sameAs: [
+      'https://praveertarudkar.in',
+      'https://www.linkedin.com/in/praveer-tarudkar-5806a936b',
+      'https://github.com/praveertarudkar',
+      'https://www.bizleap.in/authors/praveer-tarudkar',
+    ],
+  },
+};

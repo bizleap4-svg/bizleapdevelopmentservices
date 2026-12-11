@@ -1,12 +1,12 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import FAQSection, { FAQ } from '@/components/ui/FAQSection';
+import ProjectsWeBuilt from '@/components/services/ProjectsWeBuilt';
+import AeoQuickAnswer from '@/components/seo/AeoQuickAnswer';
 import { SITE_URL, SITE_NAME, BRAND_NAME, SOCIAL_LINKS } from '@/config/site';
-import { ArrowRight, CheckCircle2, Code2, Database, Shield, Zap, Layers, Server, Globe } from 'lucide-react';
 import styles from '../service-page.module.css';
 
 export const metadata: Metadata = {
@@ -57,6 +57,10 @@ const websiteFaqs: FAQ[] = [
     question: 'How can our company get started with a website project in Nagpur?',
     answer: 'You can initiate an engagement by submitting your project specifications through our online contact form or calling our Nagpur office directly. Our software engineering leads will review your requirements, conduct an initial architectural consultation, and deliver a detailed scope document with concrete deliverables and delivery timelines.',
   },
+  {
+    question: 'How should businesses select a website development company in Nagpur?',
+    answer: 'Verify three practical signals before hiring: inspect deployed live sites in your browser for readable server-rendered HTML and fast mobile performance, confirm full post-launch ownership of your domain, DNS, and source code repository, and insist on transparent milestone-scoped deliverables rather than vague package guarantees.',
+  },
 ];
 
 export default function WebsiteDevelopmentNagpurPage() {
@@ -65,6 +69,7 @@ export default function WebsiteDevelopmentNagpurPage() {
     '@type': 'Service',
     '@id': `${SITE_URL}/services/website-development-nagpur#service`,
     name: 'Website Development Company in Nagpur',
+    url: `${SITE_URL}/services/website-development-nagpur`,
     serviceType: 'Website Development',
     provider: {
       '@type': 'Organization',
@@ -72,10 +77,16 @@ export default function WebsiteDevelopmentNagpurPage() {
       name: SITE_NAME,
       url: `${SITE_URL}/`,
     },
-    areaServed: {
-      '@type': 'City',
-      name: 'Nagpur',
-    },
+    areaServed: [
+      { '@type': 'City', name: 'Nagpur' },
+      { '@type': 'City', name: 'Wardha' },
+      { '@type': 'City', name: 'Amravati' },
+      { '@type': 'City', name: 'Chandrapur' },
+      { '@type': 'City', name: 'Akola' },
+      { '@type': 'AdministrativeArea', name: 'Vidarbha' },
+      { '@type': 'State', name: 'Maharashtra' },
+      { '@type': 'Country', name: 'India' },
+    ],
     description:
       'Full-stack website development, custom corporate web portals, and performant Next.js engineering in Nagpur, Maharashtra.',
   };
@@ -102,7 +113,7 @@ export default function WebsiteDevelopmentNagpurPage() {
             Bizleap Development engineers high-performance, bespoke corporate websites and scalable web applications for businesses in Nagpur and across India. We replace slow, generic templates with tailor-made Next.js and React architectures engineered to turn casual traffic into qualified commercial leads.
           </p>
           <div className={styles.ctaRow}>
-            <Link href="/contact" className={styles.primaryCta}>
+            <Link href="/contact?service=website-development" className={styles.primaryCta}>
               Discuss Your Website Project
             </Link>
             <Link href="/work" className={styles.secondaryCta}>
@@ -112,6 +123,21 @@ export default function WebsiteDevelopmentNagpurPage() {
         </header>
 
         <article className={styles.bodyContent}>
+          <AeoQuickAnswer
+            question="How Does Custom Website Development Differ From Template Builders in Nagpur?"
+            answer="Custom website development with Next.js and React renders semantic server-side HTML without plugin bloat, keeping asset ownership cleanly under your domain and code repository. Standard corporate projects by BizDevelopment typically deliver in 2 to 4 weeks starting from an indicative ₹25,000–₹55,000 planning bracket depending on integrations."
+            table={{
+              caption: 'Comparison of Custom Next.js Website Engineering vs Template CMS Builders',
+              headers: ['Evaluation Criteria', 'Custom Next.js / React Engineering', 'Generic Template CMS Builders'],
+              rows: [
+                ['Initial HTML & Crawlability', 'Server-rendered / static HTML with complete metadata & JSON-LD', 'Often weighed down by nested theme wrappers and client scripts'],
+                ['Security & Maintenance', 'Minimal surface area; typed components without third-party plugin chains', 'Requires frequent theme and third-party plugin security patches'],
+                ['Feature Flexibility', 'Tailored forms, calculators, API hooks, and clean URL routing', 'Constrained by pre-built templates and plugin compatibility'],
+                ['Source Code Ownership', '100% client-owned codebase, domain, and deployment control', 'Often tied to proprietary page-builder formats or SaaS tiers'],
+              ],
+            }}
+          />
+
           <h2>Why Custom Engineering Matters for Modern Businesses</h2>
           <p>
             Your corporate website is the digital headquarters of your company. When potential clients, institutional partners, or enterprise buyers evaluate your organization, the performance, visual authority, and responsiveness of your web portal directly shape their perception of your credibility. Traditional agencies often rely on bloated CMS themes and pre-built site builders that suffer from sluggish response times, fragile third-party plugins, and poor mobile responsiveness.
@@ -126,19 +152,19 @@ export default function WebsiteDevelopmentNagpurPage() {
           </p>
           <div className={styles.gridCards}>
             <div className={styles.card}>
-              <h4>Mid-Market &amp; Enterprise Corporations</h4>
+              <h3>Mid-Market &amp; Enterprise Corporations</h3>
               <p>Industrial manufacturers, chemical producers, and logistics providers needing authoritative digital platforms to showcase complex capabilities and secure global trade partnerships.</p>
             </div>
             <div className={styles.card}>
-              <h4>Healthcare &amp; Clinical Networks</h4>
+              <h3>Healthcare &amp; Clinical Networks</h3>
               <p>Hospitals, diagnostic chains, and medical specialists requiring patient trust indicators, secure consultation inquiry workflows, and frictionless mobile navigation.</p>
             </div>
             <div className={styles.card}>
-              <h4>Educational &amp; Training Institutes</h4>
+              <h3>Educational &amp; Training Institutes</h3>
               <p>Colleges, professional academies, and ed-tech companies needing modular course catalogues, student lead capture funnels, and multimedia curriculum displays.</p>
             </div>
             <div className={styles.card}>
-              <h4>Professional &amp; Financial Services</h4>
+              <h3>Professional &amp; Financial Services</h3>
               <p>Wealth advisory firms, chartered accountancies, and legal practices requiring institutional credibility, encrypted inquiry forms, and high-converting landing pages.</p>
             </div>
           </div>
@@ -171,19 +197,19 @@ export default function WebsiteDevelopmentNagpurPage() {
           </p>
           <div className={styles.gridCards}>
             <div className={styles.card}>
-              <h4>Frontend Framework</h4>
+              <h3>Frontend Framework</h3>
               <p>Next.js 15/16 and React 19 leveraging React Server Components, streaming SSR, and optimized client bundles.</p>
             </div>
             <div className={styles.card}>
-              <h4>Type Safety &amp; Logic</h4>
+              <h3>Type Safety &amp; Logic</h3>
               <p>100% strict TypeScript for predictable component contracts, eliminating runtime type errors and easing long-term code maintenance.</p>
             </div>
             <div className={styles.card}>
-              <h4>Styling &amp; Animations</h4>
+              <h3>Styling &amp; Animations</h3>
               <p>Modular CSS Modules and lightweight Framer Motion for hardware-accelerated, fluid micro-interactions without performance overhead.</p>
             </div>
             <div className={styles.card}>
-              <h4>Cloud &amp; Edge Hosting</h4>
+              <h3>Cloud &amp; Edge Hosting</h3>
               <p>Deployment across global edge networks with instant caching, automated zero-downtime rollouts, and automatic asset compression.</p>
             </div>
           </div>
@@ -200,39 +226,29 @@ export default function WebsiteDevelopmentNagpurPage() {
             <li><strong>Stage 5 — Production Deployment &amp; Handoff:</strong> Seamless DNS configuration, edge CDN routing, SSL certification, search console registration, and administrative documentation.</li>
           </ul>
 
-          <h2>Selected Web Builds Delivered by Our Nagpur Studio</h2>
+          <ProjectsWeBuilt serviceHref="/services/website-development-nagpur" />
+
+          <h2>Website Scope, Pricing Factors &amp; Regional Coverage</h2>
           <p>
-            Explore live production web architectures engineered and deployed by Bizleap Development:
+            Project investment depends on structural page count, bespoke UI/UX prototyping depth, CMS or administrative database requirements, third-party API/CRM integrations, and multilingual or compliance needs. Rather than forcing one-size-fits-all templates, we provide transparent milestone scopes tailored to each build—or you can preview indicative tiers using our{' '}
+            <Link href="/tools/website-cost-calculator" style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}>
+              Website &amp; App Cost Calculator
+            </Link>.
           </p>
-          <div className={styles.gridCards}>
-            <div className={styles.card}>
-              <h4>ASMA Training Institute</h4>
-              <p><strong>Education &amp; Training:</strong> Modern web portal with modular course listings, faculty credentials, and digital inquiry funnels.</p>
-              <Link href="/work/asma" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', color: '#111', fontWeight: 600, marginTop: '0.75rem', textDecoration: 'underline' }}>
-                View ASMA Case Study <ArrowRight size={14} />
-              </Link>
-            </div>
-            <div className={styles.card}>
-              <h4>Chemora Life Science</h4>
-              <p><strong>Chemical Manufacturing:</strong> Clean corporate website showcasing life science solutions, chemical specifications, and international export channels.</p>
-              <Link href="/work/chemora" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', color: '#111', fontWeight: 600, marginTop: '0.75rem', textDecoration: 'underline' }}>
-                View Chemora Case Study <ArrowRight size={14} />
-              </Link>
-            </div>
-            <div className={styles.card}>
-              <h4>Wealth Acumen</h4>
-              <p><strong>Financial Services:</strong> High-trust financial advisory portal emphasizing wealth management compliance, transparency, and consultation bookings.</p>
-              <Link href="/work/wealth-acumen" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', color: '#111', fontWeight: 600, marginTop: '0.75rem', textDecoration: 'underline' }}>
-                View Wealth Acumen Case Study <ArrowRight size={14} />
-              </Link>
-            </div>
-          </div>
+          <p>
+            From our Nagpur studio on Wardha Road, we collaborate in-person across Nagpur and surrounding Vidarbha hubs (Wardha, Amravati, Chandrapur, Akola, Yavatmal, Bhandara, Gondia), as well as remotely across Pune, Mumbai, Maharashtra, and pan-India.
+          </p>
 
           <h2>Explore Related Software Engineering Disciplines</h2>
           <p>
             Bizleap Development provides specialized engineering services that complement our custom website builds:
           </p>
           <ul>
+            <li>
+              <Link href="/services/software-development-nagpur" style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}>
+                Custom Software &amp; SaaS Development in Nagpur
+              </Link> — Tailored backend APIs, PostgreSQL databases, CRMs, and workflow automation.
+            </li>
             <li>
               <Link href="/services/ecommerce-website-development-nagpur" style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}>
                 E-Commerce Website Development in Nagpur
@@ -253,10 +269,15 @@ export default function WebsiteDevelopmentNagpurPage() {
                 Next.js Development Company
               </Link> — Specialized enterprise Next.js App Router engineering and legacy platform modernizations.
             </li>
+            <li>
+              <Link href="/industries" style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}>
+                Industries We Serve
+              </Link> — Architecture patterns tailored for retail, healthcare, education, and B2B corporations.
+            </li>
           </ul>
 
           <div style={{ marginTop: '2.5rem', padding: '1.5rem', background: '#f8f9fa', borderRadius: '12px', border: '1px solid #eaeaea' }}>
-            <h4 style={{ margin: '0 0 0.5rem', fontSize: '1.1rem', fontWeight: 700 }}>Looking for Search Engine Optimization or Paid Campaigns?</h4>
+            <h3 style={{ margin: '0 0 0.5rem', fontSize: '1.1rem', fontWeight: 700 }}>Looking for Search Engine Optimization or Paid Campaigns?</h3>
             <p style={{ margin: 0, fontSize: '0.925rem', color: '#555', lineHeight: 1.6 }}>
               Bizleap Development specializes exclusively in software, web, and mobile app engineering. For specialized SEO audits, Google Ads management, Meta performance marketing, and creative campaigns, our clients partner with our sister agency{' '}
               <a 
@@ -271,11 +292,11 @@ export default function WebsiteDevelopmentNagpurPage() {
           </div>
 
           <div className={styles.ctaRow} style={{ marginTop: '3rem' }}>
-            <Link href="/contact" className={styles.primaryCta}>
+            <Link href="/contact?service=website-development" className={styles.primaryCta}>
               Start Your Nagpur Website Project
             </Link>
-            <Link href="/services" className={styles.secondaryCta}>
-              View All Services
+            <Link href="/tools/website-cost-calculator" className={styles.secondaryCta}>
+              Estimate Project Budget
             </Link>
           </div>
         </article>

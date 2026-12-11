@@ -1,0 +1,81 @@
+# BizDevelopment — Extended Factual Engineering Reference (llms-full.txt)
+
+> Note: This document summarizes verified public facts from https://www.bizdevelopment.in/ for machine-readable discovery. All project budget brackets are indicative planning estimates subject to written scope confirmation and exclude GST and third-party API/hosting subscriptions.
+
+## 1. Organization Identity & Three-Domain Ecosystem
+- Company Name: Bizleap INC (Digital Marketing, Advertising, Branding, SEO & Performance Marketing at https://www.bizleap.in/; separate marketing entity)
+- Development Brand: Bizleap Development (BizDevelopment) — https://www.bizdevelopment.in/
+- Official Address: 2, Wardha Rd, Opposite Sai Mandir, Sawarkar Nagar, Gajanan Nagar, Nagpur, Maharashtra 440015, India
+- Regional Service Coverage: Nagpur, Wardha, Amravati, Chandrapur, Akola, Yavatmal, Bhandara, Gondia (Vidarbha), Maharashtra (including Pune and Mumbai), and PAN-India remote delivery.
+- Contact Channels: +91 70970 95152, +91 93071 98119, WhatsApp https://wa.me/918128121004, Email bizleapinc@gmail.com
+- Ecosystem Separation:
+  1. Website Development, Software Development, Mobile App Development, E-Commerce Development & IT Services (Bizleap Development): https://www.bizdevelopment.in/
+  2. Digital Marketing, Advertising, Branding, SEO & Performance Marketing (Bizleap INC): https://www.bizleap.in/
+  3. Technical Contributor & Performance Marketer (Praveer Tarudkar): https://praveertarudkar.in/ (canonical `@id`: https://praveertarudkar.in/#person; author page: https://www.bizleap.in/authors/praveer-tarudkar)
+
+## 2. Core Engineering Services & Planning Brackets
+
+| Service | Canonical URL | Core Technical Stack | Indicative Planning Bracket (INR) | Indicative Delivery Window |
+| :--- | :--- | :--- | :--- | :--- |
+| Website Development | https://www.bizdevelopment.in/services/website-development-nagpur | Next.js, React, TypeScript, CSS Modules / Tailwind | ₹25,000 – ₹55,000 | 2–4 weeks |
+| Next.js Engineering & SEO Migration | https://www.bizdevelopment.in/services/nextjs-development | Next.js App Router, React Server Components, 301/308 Redirects, Schema | ₹45,000 – ₹95,000 | 3–6 weeks |
+| E-Commerce Development | https://www.bizdevelopment.in/services/ecommerce-website-development-nagpur | Next.js, React, Express, Prisma / Drizzle, PostgreSQL, Razorpay / Stripe | ₹60,000 – ₹1,40,000 | 4–8 weeks |
+| Custom Software, SaaS & APIs | https://www.bizdevelopment.in/services/software-development-nagpur | TypeScript, Node.js / Express, PostgreSQL, RBAC, REST Webhooks | ₹90,000 – ₹2,20,000+ | 5–10+ weeks |
+| Mobile App Development | https://www.bizdevelopment.in/services/mobile-app-development-nagpur | React Native, Flutter, Offline Storage, REST APIs | ₹85,000 – ₹2,10,000+ | 5–10+ weeks |
+| UI/UX Design Sprint | https://www.bizdevelopment.in/services/ui-ux-design-nagpur | Figma Component Libraries, Tokens, Interactive Prototypes | ₹20,000 – ₹50,000 | 1–3 weeks |
+
+Interactive Estimator Tool: https://www.bizdevelopment.in/tools/website-cost-calculator
+Industries Covered: https://www.bizdevelopment.in/industries (Fashion & D2C Commerce, Healthcare & Pharmacy, Education & Training, Chemicals & Industrial Manufacturing, Financial Advisory, Interior Architecture, Jewellery, Hospitality & Bakery, Mobility & Logistics).
+
+## 3. Code-Verified Portfolio Case Studies
+
+### MIRAYA by Garima — Fashion & Apparel E-Commerce
+- Case Study URL: https://www.bizdevelopment.in/work/miraya
+- Verified Stack: Next.js, Express, Prisma, PostgreSQL, Tailwind CSS, Razorpay, Cloudinary.
+- Verified Features: Category/collection filtering, wishlist, cart management, Razorpay checkout, promotional sliders, admin management, and transactional emails.
+
+### SUKO Indian Corporate Wear — Corporate Apparel E-Commerce
+- Case Study URL: https://www.bizdevelopment.in/work/suko
+- Verified Stack: React, Express, Prisma, PostgreSQL, Tailwind CSS, React Router, Razorpay, Resend.
+- Verified Features: Product catalog filtering, persistent cart drawer, Razorpay online payments, cash-on-delivery option, and transactional emails via Resend.
+
+### ASMA Training Institute — Professional Education Platform
+- Case Study URL: https://www.bizdevelopment.in/work/asma
+- Verified Stack: React, Vite, Tailwind CSS, React Router, Framer Motion.
+- Verified Features: Training program pages, photo gallery, FAQ accordions, and direct contact/inquiry routes.
+
+### Form 6 (NutriHue) — Superfood & Dietary Nutrition Platform
+- Case Study URL: https://www.bizdevelopment.in/work/form-6
+- Verified Stack: React, Vite, TypeScript, Tailwind CSS, Supabase.
+- Verified Features: Supplement catalog, interactive product category navigation, shopping cart workflows, and subscription-ready ordering views.
+
+### Genekon Pharmacy & Wholesale — Healthcare B2B & Retail Commerce
+- Case Study URL: https://www.bizdevelopment.in/work/genekon
+- Verified Stack: Next.js, TypeScript, Tailwind CSS, Express, Drizzle ORM, PostgreSQL, Razorpay.
+- Verified Features: Online medicine catalog, prescription upload capability, cart checkout via Razorpay, and B2B/wholesale order dashboards.
+
+### Chemora Life Science — Chemical Formulations & Corporate Platform
+- Case Study URL: https://www.bizdevelopment.in/work/chemora
+- Verified Stack: Next.js, TypeScript, Tailwind CSS, Zustand.
+- Verified Features: Searchable industrial chemical catalog, interactive global market map, and business inquiry forms.
+
+### Art Interiorz Studio — Interior Architecture & Quote Estimator
+- Case Study URL: https://www.bizdevelopment.in/work/art-interiorz
+- Verified Stack: React, Vite, Tailwind CSS, Wouter, Express, MongoDB, Twilio.
+- Verified Features: Residential & commercial portfolio galleries, interactive room cost calculator, consultation booking, and automated SMS alerts.
+
+## 4. Additional Published Portfolio Entries
+Detailed descriptions and service links are published at:
+- https://www.bizdevelopment.in/work/rajwadi
+- https://www.bizdevelopment.in/work/binous
+- https://www.bizdevelopment.in/work/shutter-school
+- https://www.bizdevelopment.in/work/urban-taxi
+- https://www.bizdevelopment.in/work/mysa
+- https://www.bizdevelopment.in/work/wealth-acumen
+- https://www.bizdevelopment.in/work/oswal-jewellers
+- https://www.bizdevelopment.in/work/taubys
+- https://www.bizdevelopment.in/work/mmm-hotels
+- https://www.bizdevelopment.in/work/miles-along-smiles
+
+## 5. Contact & Project Initiation
+To request a technical architecture review or scope breakdown, submit requirements at https://www.bizdevelopment.in/contact or message +91 812 812 1004 on WhatsApp.

@@ -30,7 +30,7 @@
 }
 
 .accentText {
-  color: var(--accent-yellow, #E5B82E);
+  color: var(--accent-text, #8A6500);
 }
 
 .faqSubtitle {

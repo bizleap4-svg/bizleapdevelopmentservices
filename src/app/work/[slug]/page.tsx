@@ -5,8 +5,9 @@ import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
+import AeoQuickAnswer from '@/components/seo/AeoQuickAnswer';
 import { PORTFOLIO_PROJECTS, PortfolioProject } from '@/data/portfolio';
-import { SITE_URL, SITE_NAME, BRAND_NAME } from '@/config/site';
+import { SITE_URL, SITE_NAME, BRAND_NAME, VERIFIED_CONTRIBUTORS } from '@/config/site';
 import { ArrowLeft, Layers, Building2, Briefcase, ExternalLink, ArrowRight } from 'lucide-react';
 import serviceStyles from '../../services/service-page.module.css';
 
@@ -53,7 +54,7 @@ export function getCaseStudyTitle(project: PortfolioProject): string {
     case 'miles-along-smiles':
       return 'Miles Along Smiles | Web App for Clinics | BizDevelopment';
     case 'form-6':
-      return 'Form 6 | Web Platform for Pharma Solutions | BizDevelopment';
+      return 'Form 6 | Superfood Nutrition Platform | BizDevelopment';
     case 'genekon':
       return 'Genekon | Pharmacy and Wholesale Commerce | BizDevelopment';
     default: {
@@ -72,33 +73,33 @@ export function getCaseStudyDescription(project: PortfolioProject): string {
     case 'suko':
       return 'Case study for SUKO (Corporate Apparel). React e-commerce platform with product catalogs, persistent cart drawer, and checkout engineered by BizDevelopment.';
     case 'rajwadi':
-      return 'Case study for Rajwadi (Ethnic Wear and Traditional Apparel). High-performance e-commerce platform, checkout flows, and mobile UI by BizDevelopment.';
+      return 'Case study for Rajwadi (Ethnic Wear and Traditional Apparel). Next.js e-commerce storefront with product collections and mobile UI by BizDevelopment.';
     case 'asma':
       return 'Case study for ASMA (Professional Education). Educational website with course curriculum pages, gallery, and student inquiry funnels by BizDevelopment.';
     case 'binous':
       return 'Case study for BINOUS (Fitness, Training and Nutrition). High-energy fitness web platform with Stripe payment integration engineered by BizDevelopment.';
     case 'shutter-school':
-      return 'Case study for Shutter School (Creative Education and Media Arts). Ed-tech learning portal with video streaming integration engineered by BizDevelopment.';
+      return 'Case study for Shutter School (Photography and Media Academy). Vite web platform with course details, video showcases, and inquiry forms by BizDevelopment.';
     case 'chemora':
       return 'Case study for Chemora (Chemical Formulations). Corporate website with industrial product catalog and inquiry forms engineered by BizDevelopment in Nagpur.';
     case 'urban-taxi':
-      return 'Case study for URBAN TAXI (Transport, Mobility and Fleet Logistics). Fleet logistics web application with route inquiry forms by BizDevelopment in Nagpur.';
+      return 'Case study for URBAN TAXI (Transport, Mobility and Fleet Logistics). Vite web platform featuring vehicle choices and route inquiry forms by BizDevelopment.';
     case 'art-interiorz':
       return 'Case study for Art Interiorz (Interior Design). Portfolio platform with interactive cost calculators and consultation booking forms by BizDevelopment.';
     case 'mysa':
-      return 'Case study for MYSA (Haute Couture and Luxury Fashion). Premium digital storefront and bespoke interaction design engineered by BizDevelopment in Nagpur.';
+      return 'Case study for MYSA. Vite frontend web experience featuring responsive layouts, structured content, and consultation inquiry UI by BizDevelopment.';
     case 'wealth-acumen':
-      return 'Case study for Wealth Acumen (Wealth Management). Secure financial services web platform and confidential consultation booking by BizDevelopment in Nagpur.';
+      return 'Case study for Wealth Acumen (Wealth Management). Vite financial services website featuring advisory overviews and consultation inquiries by BizDevelopment.';
     case 'oswal-jewellers':
-      return 'Case study for Oswal Jewellers (Fine Jewellery Retail). Opulent fine jewellery e-commerce catalogue and quote request system by BizDevelopment in Nagpur.';
+      return 'Case study for Oswal Jewellers (Fine Jewellery Retail). Vite digital catalogue featuring collections, quote inquiries, and visit scheduling by BizDevelopment.';
     case 'taubys':
-      return 'Case study for Taubys (Artisanal Bakery and Dining). Food ordering and bakery e-commerce experience with visual menus and scheduling by BizDevelopment.';
+      return 'Case study for Taubys (Artisanal Bakery and Dining). Next.js bakery web storefront with visual menus, product views, and order inquiries by BizDevelopment.';
     case 'mmm-hotels':
-      return 'Case study for MMM Hotels (Hospitality and Luxury Hotels). Conversion-oriented hotel web platform with room gallery tours and booking by BizDevelopment.';
+      return 'Case study for MMM Hotels (Hospitality and Hotels). Next.js hotel web platform presenting room gallery views, amenities, and inquiry forms by BizDevelopment.';
     case 'miles-along-smiles':
-      return 'Case study for Miles Along Smiles (Healthcare and Dental Care). Interactive clinic web application with automated booking workflows by BizDevelopment.';
+      return 'Case study for Miles Along Smiles (Healthcare and Dental Care). Clinic web presence with treatment overviews and consultation inquiry forms by BizDevelopment.';
     case 'form-6':
-      return 'Case study for Form 6 (Pharmaceutical Documentation and Compliance). Corporate web platform highlighting B2B partner solutions by BizDevelopment.';
+      return 'Case study for Form 6 (Superfood and Dietary Nutrition). Web platform featuring product bundles, wellness guides, and subscription orders by BizDevelopment.';
     case 'genekon':
       return 'Case study for Genekon (Online Pharmacy and Wholesale E-Commerce). Web platform with prescription upload, catalog, and Razorpay checkout by BizDevelopment.';
     default:
@@ -157,6 +158,17 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
     notFound();
   }
 
+  const isPraveerVerifiedProject = ['miraya', 'suko', 'chemora'].includes(project.slug);
+  const isCodeRepoVerifiedProject = [
+    'miraya',
+    'suko',
+    'asma',
+    'form-6',
+    'genekon',
+    'chemora',
+    'art-interiorz',
+  ].includes(project.slug);
+
   const creativeWorkSchema = {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
@@ -164,6 +176,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
     name: `${project.name} - ${project.industry}`,
     headline: `${project.name} Case Study`,
     description: project.solution || project.desc,
+    inLanguage: 'en-IN',
+    keywords: (project.techStack && project.techStack.length > 0 ? project.techStack : project.stack).join(', '),
     image: `${SITE_URL}${project.img}`,
     dateModified: project.lastMod,
     creator: {
@@ -172,6 +186,16 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       name: SITE_NAME,
       url: `${SITE_URL}/`,
     },
+    ...(isPraveerVerifiedProject
+      ? {
+          contributor: {
+            '@type': 'Person',
+            '@id': VERIFIED_CONTRIBUTORS.praveer.id,
+            name: VERIFIED_CONTRIBUTORS.praveer.name,
+            url: VERIFIED_CONTRIBUTORS.praveer.url,
+          },
+        }
+      : {}),
     publisher: {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
@@ -283,12 +307,32 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             width={1920}
             height={1080}
             style={{ width: '100%', height: 'auto', display: 'block' }}
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="(max-width: 1024px) 100vw, 1000px"
           />
         </div>
 
         <article className={serviceStyles.bodyContent}>
+          {isCodeRepoVerifiedProject && project.solution ? (
+            <AeoQuickAnswer
+              question={`What Did BizDevelopment Build for ${project.name}?`}
+              answer={project.solution}
+              table={{
+                caption: `Verified project architecture facts for ${project.client}`,
+                headers: ['Project Attribute', 'Verified Detail'],
+                rows: [
+                  ['Client Organization', project.client],
+                  ['Industry Sector', project.industry],
+                  ['Primary Engineering Service', project.primaryService.title],
+                  [
+                    'Verified Technology Stack',
+                    (project.techStack && project.techStack.length > 0 ? project.techStack : project.stack).join(', '),
+                  ],
+                ],
+              }}
+            />
+          ) : null}
           {/* What Was Built - Render ONLY if provided */}
           {project.solution ? (
             <>
@@ -387,14 +431,40 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             >
               Explore {project.primaryService.title} <ArrowRight size={16} />
             </Link>
+            {isPraveerVerifiedProject && (
+              <p style={{ margin: '1.15rem 0 0', paddingTop: '1rem', borderTop: '1px solid #ececec', fontSize: '0.9rem', color: '#444' }}>
+                Verified technical contribution:{' '}
+                <a
+                  href={VERIFIED_CONTRIBUTORS.praveer.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}
+                >
+                  {VERIFIED_CONTRIBUTORS.praveer.name}
+                </a>{' '}
+                (
+                <a
+                  href="https://www.bizleap.in/authors/praveer-tarudkar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: '#111', textDecoration: 'underline' }}
+                >
+                  official Bizleap profile
+                </a>
+                ).
+              </p>
+            )}
           </div>
 
           <div className={serviceStyles.ctaRow} style={{ marginTop: '2.5rem', borderTop: '1px solid #eaeaea', paddingTop: '2.5rem' }}>
             <Link href="/contact" className={serviceStyles.primaryCta}>
               Start Your Custom Build
             </Link>
-            <Link href="/work" className={serviceStyles.secondaryCta}>
-              Explore More Case Studies
+            <Link href="/tools/website-cost-calculator" className={serviceStyles.secondaryCta}>
+              Estimate Similar Build Cost
+            </Link>
+            <Link href="/industries" className={serviceStyles.secondaryCta}>
+              Industries Served
             </Link>
           </div>
         </article>

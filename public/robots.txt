@@ -1,4 +1,45 @@
-User-agent: *
+# Crawler Access Policy — BizDevelopment (https://www.bizdevelopment.in/)
+# Distinguishes search indexing / live answer grounding from foundation model training.
+# Note: Legal utility pages stay crawlable so bots observe HTML <meta robots="noindex, follow">.
+
+# Search Engine & Live AI Citation Crawlers (Allowed for discovery & attribution)
+User-agent: Googlebot
 Allow: /
 
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Foundation Model Training Crawlers (Opted out by default; owner may switch to Allow: / if approved)
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
 Sitemap: https://www.bizdevelopment.in/sitemap.xml
+

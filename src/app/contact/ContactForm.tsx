@@ -1,12 +1,35 @@
 'use client';
 
-import { useState } from 'react';
-import { Send, CheckCircle2, AlertCircle, Mail, Phone, Loader2 } from 'lucide-react';
-import { CONTACT_EMAIL } from '@/config/site';
+import { Suspense, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { CONTACT_EMAIL, WHATSAPP_URL } from '@/config/site';
+import { trackEvent } from '@/lib/analytics';
 import { submitContactForm, ContactFormState } from './actions';
 import styles from './ContactForm.module.css';
 
-export default function ContactForm() {
+const VALID_SERVICES = new Set([
+  'website-development',
+  'software-development',
+  'nextjs-engineering',
+  'ecommerce-development',
+  'mobile-app-development',
+  'ui-ux-design',
+  'website-redesign',
+  'other',
+]);
+
+function ContactFormFields({
+  initialService,
+  initialScope,
+}: {
+  initialService: string;
+  initialScope: string;
+}) {
+  const [selectedService, setSelectedService] = useState(
+    VALID_SERVICES.has(initialService) ? initialService : 'website-development'
+  );
+  const [messageText, setMessageText] = useState(initialScope);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formState, setFormState] = useState<ContactFormState | null>(null);
   const [clientErrors, setClientErrors] = useState<Record<string, string>>({});
@@ -20,6 +43,7 @@ export default function ContactForm() {
     const name = (formData.get('name') as string)?.trim() || '';
     const email = (formData.get('email') as string)?.trim() || '';
     const phone = (formData.get('phone') as string)?.trim() || '';
+    const service = (formData.get('service') as string)?.trim() || selectedService;
     const message = (formData.get('message') as string)?.trim() || '';
 
     const errors: Record<string, string> = {};
@@ -39,17 +63,35 @@ export default function ContactForm() {
 
     if (Object.keys(errors).length > 0) {
       setClientErrors(errors);
+      trackEvent('contact_form_error', {
+        error_type: 'client_validation',
+        error_fields: Object.keys(errors).join(','),
+      });
       return;
     }
 
     setIsSubmitting(true);
     try {
-      const result = await submitContactForm(
-        { success: false, message: '' },
-        formData
-      );
+      const result = await submitContactForm({ success: false, message: '' }, formData);
       setFormState(result);
+
+      if (result.success) {
+        trackEvent('generate_lead', {
+          service_category: service,
+          has_phone: Boolean(phone),
+          prefilled_from_tool: Boolean(initialScope),
+        });
+      } else {
+        trackEvent('contact_form_error', {
+          error_type: 'server_validation',
+          service_category: service,
+        });
+      }
     } catch {
+      trackEvent('contact_form_error', {
+        error_type: 'network_failure',
+        service_category: service,
+      });
       setFormState({
         success: false,
         message: 'A network error occurred while submitting. Please try again or email us directly.',
@@ -62,16 +104,19 @@ export default function ContactForm() {
   const handleReset = () => {
     setFormState(null);
     setClientErrors({});
+    setMessageText('');
   };
 
   if (formState?.success) {
     return (
-      <div 
-        className={`${styles.alert} ${styles.alertSuccess}`} 
+      <div
+        role="status"
+        aria-live="polite"
+        className={`${styles.alert} ${styles.alertSuccess}`}
         style={{ flexDirection: 'column', alignItems: 'flex-start', padding: '2rem', gap: '1rem', borderRadius: '12px' }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <CheckCircle2 size={24} color="#059669" />
+          <CheckCircle2 size={24} color="#059669" aria-hidden="true" />
           <h3 style={{ margin: 0, fontSize: '1.25rem', color: '#065f46', fontWeight: 700 }}>
             Inquiry Received Successfully!
           </h3>
@@ -108,8 +153,8 @@ export default function ContactForm() {
   return (
     <div>
       {formState && !formState.success && (
-        <div className={`${styles.alert} ${styles.alertError}`} style={{ marginBottom: '1.5rem' }}>
-          <AlertCircle size={20} />
+        <div role="alert" aria-live="polite" className={`${styles.alert} ${styles.alertError}`} style={{ marginBottom: '1.5rem' }}>
+          <AlertCircle size={20} aria-hidden="true" />
           <span>{formState.message}</span>
         </div>
       )}
@@ -168,10 +213,12 @@ export default function ContactForm() {
           <select
             id="contact-service"
             name="service"
-            defaultValue="website-development"
+            value={selectedService}
+            onChange={(e) => setSelectedService(e.target.value)}
             className={styles.select}
           >
             <option value="website-development">Website Development (Nagpur)</option>
+            <option value="software-development">Custom Software, SaaS &amp; API Development</option>
             <option value="nextjs-engineering">Next.js &amp; React Web Application</option>
             <option value="ecommerce-development">E-Commerce Website Development</option>
             <option value="mobile-app-development">Mobile App Development (iOS &amp; Android)</option>
@@ -190,6 +237,8 @@ export default function ContactForm() {
             name="message"
             rows={5}
             required
+            value={messageText}
+            onChange={(e) => setMessageText(e.target.value)}
             placeholder="Briefly describe your objectives, functional features, timeline, and current platform challenges..."
             className={`${styles.textarea} ${errors.message ? styles.inputError : ''}`}
           />
@@ -204,27 +253,59 @@ export default function ContactForm() {
           >
             {isSubmitting ? (
               <>
-                <Loader2 size={16} className="animate-spin" /> Submitting...
+                <Loader2 size={16} className="animate-spin" aria-hidden="true" /> Submitting...
               </>
             ) : (
               <>
-                Send Project Inquiry <Send size={16} />
+                Send Project Inquiry <Send size={16} aria-hidden="true" />
               </>
             )}
           </button>
 
-          {/* Secondary Mailto Option */}
-          <p style={{ margin: 0, fontSize: '0.9rem', color: '#666' }}>
-            Prefer direct email? Send your project brief directly to{' '}
-            <a 
-              href={`mailto:${CONTACT_EMAIL}?subject=Project%20Inquiry%20via%20Website`} 
+          <p style={{ margin: 0, fontSize: '0.9rem', color: '#595959' }}>
+            Prefer direct messaging? Email{' '}
+            <a
+              href={`mailto:${CONTACT_EMAIL}?subject=Project%20Inquiry%20via%20Website`}
+              onClick={() => trackEvent('email_click', { location: 'contact_form' })}
               style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}
             >
               {CONTACT_EMAIL}
+            </a>{' '}
+            or chat on{' '}
+            <a
+              href={`${WHATSAPP_URL}?text=${encodeURIComponent('Hi BizDevelopment team, I would like to discuss a software or website project.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_click', { location: 'contact_form' })}
+              style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}
+            >
+              WhatsApp ↗
             </a>.
           </p>
         </div>
       </form>
     </div>
+  );
+}
+
+function ContactFormInner() {
+  const searchParams = useSearchParams();
+  const serviceParam = searchParams.get('service') || '';
+  const scopeParam = searchParams.get('scope') || '';
+
+  return (
+    <ContactFormFields
+      key={`${serviceParam}:${scopeParam}`}
+      initialService={serviceParam}
+      initialScope={scopeParam}
+    />
+  );
+}
+
+export default function ContactForm() {
+  return (
+    <Suspense fallback={<ContactFormFields key=":" initialService="" initialScope="" />}>
+      <ContactFormInner />
+    </Suspense>
   );
 }

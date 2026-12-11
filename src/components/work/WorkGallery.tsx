@@ -3,9 +3,9 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, ArrowRight, ChevronDown } from 'lucide-react';
 import { PORTFOLIO_PROJECTS, PORTFOLIO_CATEGORIES } from '@/data/portfolio';
+import { trackEvent } from '@/lib/analytics';
 import styles from '@/app/work/work.module.css';
 import pageStyles from '@/app/page.module.css';
 
@@ -17,21 +17,33 @@ export default function WorkGallery() {
     (p) => p.hasLiveDomain && (activeCategory === 'All' || p.category === activeCategory)
   );
 
+  const handleCategoryChange = (category: string) => {
+    setActiveCategory(category);
+    setIsDropdownOpen(false);
+    trackEvent('portfolio_filter', { location: 'work_page', category });
+  };
+
   return (
     <section className={styles.portfolioSection}>
       {/* Sticky Filter Tabs (Desktop) */}
-      <div className={`${styles.filterTabs} ${pageStyles.desktopFilterTabs}`}>
-        <button 
+      <div className={`${styles.filterTabs} ${pageStyles.desktopFilterTabs}`} role="tablist" aria-label="Filter case studies by category">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeCategory === 'All'}
           className={`${styles.filterTab} ${activeCategory === 'All' ? styles.activeTab : ''}`}
-          onClick={() => setActiveCategory('All')}
+          onClick={() => handleCategoryChange('All')}
         >
           All Work
         </button>
         {PORTFOLIO_CATEGORIES.map((cat, idx) => (
-          <button 
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeCategory === cat}
             key={idx}
             className={`${styles.filterTab} ${activeCategory === cat ? styles.activeTab : ''}`}
-            onClick={() => setActiveCategory(cat)}
+            onClick={() => handleCategoryChange(cat)}
           >
             {cat}
           </button>
@@ -40,74 +52,70 @@ export default function WorkGallery() {
 
       {/* Mobile Filter Custom Dropdown */}
       <div className={pageStyles.mobileFilterDropdown}>
-        <div 
+        <button
+          type="button"
           className={`${pageStyles.filterSelectHeader} ${isDropdownOpen ? pageStyles.filterSelectHeaderOpen : ''}`}
           onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+          aria-expanded={isDropdownOpen}
+          aria-label={`${activeCategory === 'All' ? 'ALL WORK' : activeCategory} — Filter work by category`}
         >
           <span>{activeCategory === 'All' ? 'ALL WORK' : activeCategory}</span>
-          <ChevronDown className={pageStyles.filterSelectIcon} style={{ transform: isDropdownOpen ? 'rotate(180deg)' : 'none' }} />
-        </div>
-        
-        <AnimatePresence>
-          {isDropdownOpen && (
-            <motion.div 
-              className={pageStyles.filterSelectList}
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2 }}
+          <ChevronDown
+            className={pageStyles.filterSelectIcon}
+            style={{ transform: isDropdownOpen ? 'rotate(180deg)' : 'none' }}
+            aria-hidden="true"
+          />
+        </button>
+
+        {isDropdownOpen && (
+          <div className={pageStyles.filterSelectList} role="menu">
+            <button
+              type="button"
+              role="menuitem"
+              className={`${pageStyles.filterSelectOption} ${activeCategory === 'All' ? pageStyles.filterSelectOptionActive : ''}`}
+              style={{ border: 'none', textAlign: 'left', width: '100%', background: activeCategory === 'All' ? undefined : 'transparent' }}
+              onClick={() => handleCategoryChange('All')}
             >
-              <div 
-                className={`${pageStyles.filterSelectOption} ${activeCategory === 'All' ? pageStyles.filterSelectOptionActive : ''}`}
-                onClick={() => { setActiveCategory('All'); setIsDropdownOpen(false); }}
+              ALL WORK
+            </button>
+            {PORTFOLIO_CATEGORIES.map((cat, idx) => (
+              <button
+                type="button"
+                role="menuitem"
+                key={idx}
+                className={`${pageStyles.filterSelectOption} ${activeCategory === cat ? pageStyles.filterSelectOptionActive : ''}`}
+                style={{ border: 'none', textAlign: 'left', width: '100%', background: activeCategory === cat ? undefined : 'transparent' }}
+                onClick={() => handleCategoryChange(cat)}
               >
-                ALL WORK
-              </div>
-              {PORTFOLIO_CATEGORIES.map((cat, idx) => (
-                <div 
-                  key={idx}
-                  className={`${pageStyles.filterSelectOption} ${activeCategory === cat ? pageStyles.filterSelectOptionActive : ''}`}
-                  onClick={() => { setActiveCategory(cat); setIsDropdownOpen(false); }}
-                >
-                  {cat}
-                </div>
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
+                {cat}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className={styles.workList}>
         {displayedWork.length > 0 ? (
           displayedWork.map((work, idx) => (
-            <motion.div
+            <div
               key={`${activeCategory}-${work.slug}`}
               className={`${styles.workCard} ${idx % 2 === 0 ? styles.row : styles.rowReverse}`}
-              initial={{ opacity: 0, y: 100 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             >
               <div className={styles.workVisual}>
-                <Link href={`/work/${work.slug}`}>
-                  <motion.div 
-                    whileHover={{ scale: 1.03 }}
-                    transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                    style={{ width: '100%', height: '100%', position: 'relative' }}
-                  >
-                    <Image 
-                      src={work.img} 
-                      alt={work.imgAlt} 
-                      width={1920}
-                      height={1080}
-                      style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '12px' }}
-                      sizes="(max-width: 1024px) 100vw, 60vw"
-                      priority={idx < 2}
-                    />
-                  </motion.div>
+                <Link href={`/work/${work.slug}`} aria-label={`View ${work.name} case study`}>
+                  <Image
+                    src={work.img}
+                    alt={work.imgAlt}
+                    width={1920}
+                    height={1080}
+                    style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '12px' }}
+                    sizes="(max-width: 1024px) 100vw, 60vw"
+                    loading={idx === 0 ? 'eager' : undefined}
+                    fetchPriority={idx === 0 ? 'high' : undefined}
+                  />
                 </Link>
               </div>
-              
+
               <div className={styles.workInfo}>
                 <div className={styles.workTags}>
                   {work.tags.map((t, i) => (
@@ -120,24 +128,24 @@ export default function WorkGallery() {
                   </Link>
                 </h2>
                 <p className={styles.workDesc}>{work.desc}</p>
-                
+
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
                   <Link href={`/work/${work.slug}`} className={styles.viewBtn}>
-                    Read Case Study <ArrowRight size={18} />
+                    Read Case Study <ArrowRight size={18} aria-hidden="true" />
                   </Link>
                   {work.liveUrl && (
-                    <a 
-                      href={work.liveUrl} 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#555', fontSize: '0.95rem', fontWeight: 500 }}
+                    <a
+                      href={work.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: '#444', fontSize: '0.95rem', fontWeight: 500 }}
                     >
-                      Live Website <ArrowUpRight size={16} />
+                      Live Website <ArrowUpRight size={16} aria-hidden="true" />
                     </a>
                   )}
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))
         ) : (
           <div style={{ textAlign: 'center', padding: '6rem 1rem', width: '100%', color: 'var(--muted-grey)' }}>

@@ -4,8 +4,9 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import FAQSection, { FAQ } from '@/components/ui/FAQSection';
+import ProjectsWeBuilt from '@/components/services/ProjectsWeBuilt';
+import AeoQuickAnswer from '@/components/seo/AeoQuickAnswer';
 import { SITE_URL, SITE_NAME, BRAND_NAME, SOCIAL_LINKS } from '@/config/site';
-import { ArrowRight, ShoppingCart, CreditCard, ShieldCheck, Zap, Layers, RefreshCw, BarChart3, Truck } from 'lucide-react';
 import styles from '../service-page.module.css';
 
 export const metadata: Metadata = {
@@ -64,6 +65,7 @@ export default function EcommerceWebsiteDevelopmentNagpurPage() {
     '@type': 'Service',
     '@id': `${SITE_URL}/services/ecommerce-website-development-nagpur#service`,
     name: 'E-Commerce Website Development Company in Nagpur',
+    url: `${SITE_URL}/services/ecommerce-website-development-nagpur`,
     serviceType: 'E-Commerce Development',
     provider: {
       '@type': 'Organization',
@@ -71,10 +73,16 @@ export default function EcommerceWebsiteDevelopmentNagpurPage() {
       name: SITE_NAME,
       url: `${SITE_URL}/`,
     },
-    areaServed: {
-      '@type': 'City',
-      name: 'Nagpur',
-    },
+    areaServed: [
+      { '@type': 'City', name: 'Nagpur' },
+      { '@type': 'City', name: 'Wardha' },
+      { '@type': 'City', name: 'Amravati' },
+      { '@type': 'City', name: 'Chandrapur' },
+      { '@type': 'City', name: 'Akola' },
+      { '@type': 'AdministrativeArea', name: 'Vidarbha' },
+      { '@type': 'State', name: 'Maharashtra' },
+      { '@type': 'Country', name: 'India' },
+    ],
     description:
       'Custom e-commerce website development, headless commerce storefronts, payment gateway integrations, and online retail architectures in Nagpur, Maharashtra.',
   };
@@ -101,7 +109,7 @@ export default function EcommerceWebsiteDevelopmentNagpurPage() {
             Bizleap Development engineers high-performance, conversion-focused e-commerce storefronts and custom retail platforms. We build lightning-fast online stores equipped with seamless payment gateways, automated inventory management, and intuitive mobile checkouts that maximize average order value.
           </p>
           <div className={styles.ctaRow}>
-            <Link href="/contact" className={styles.primaryCta}>
+            <Link href="/contact?service=ecommerce-development" className={styles.primaryCta}>
               Discuss Your E-Commerce Store
             </Link>
             <Link href="/work" className={styles.secondaryCta}>
@@ -111,6 +119,21 @@ export default function EcommerceWebsiteDevelopmentNagpurPage() {
         </header>
 
         <article className={styles.bodyContent}>
+          <AeoQuickAnswer
+            question="Should You Choose Custom Next.js E-Commerce or a Hosted SaaS Storefront?"
+            answer="Hosted store builders suit rapid standard catalogs, whereas custom Next.js, Express, and PostgreSQL storefronts fit fashion D2C and B2B wholesale brands needing custom checkout logic, prescription/quote workflows, full catalog filter flexibility, and direct Razorpay/Stripe webhook integrations. Verified builds like MIRAYA, SUKO, and Genekon run on this custom model."
+            table={{
+              caption: 'Custom E-Commerce Storefront vs Standard Hosted Store Comparison',
+              headers: ['Storefront Capability', 'Custom Next.js / React + PostgreSQL Store', 'Standard Hosted Store Builders'],
+              rows: [
+                ['B2B & Wholesale Pricing', 'Native batch/tier workflows & custom RFQ or prescription uploads', 'Typically relies on paid apps or enterprise-plan upgrades'],
+                ['Checkout & Payments', 'Direct Razorpay / Stripe / COD orchestration with no platform surcharge', 'Subject to platform transaction fees unless using native gateway'],
+                ['Catalog & Filter UI', 'Custom attributes, size matrices, and fast mobile drawers (MIRAYA / SUKO)', 'Bound to theme template layout limits and client-side scripts'],
+                ['Backend & Data Control', 'Full relational Prisma / Drizzle PostgreSQL database ownership', 'Vendor-hosted storefront logic and app ecosystem'],
+              ],
+            }}
+          />
+
           <h2>Engineering Storefronts Built for Revenue and Conversion</h2>
           <p>
             In modern online retail, page loading speed directly impacts the bottom line. Research across major global retailers consistently demonstrates that every additional 100 milliseconds of latency results in a measurable decline in checkout conversions. When potential shoppers in Nagpur, across India, or abroad encounter a sluggish product catalogue or a convoluted multi-step checkout form, they abandon their carts and purchase from competitors.
@@ -125,19 +148,19 @@ export default function EcommerceWebsiteDevelopmentNagpurPage() {
           </p>
           <div className={styles.gridCards}>
             <div className={styles.card}>
-              <h4>Direct-to-Consumer (DTC) Fashion &amp; Apparel Brands</h4>
+              <h3>Direct-to-Consumer (DTC) Fashion &amp; Apparel Brands</h3>
               <p>Clothing brands, boutique ethnic wear labels, and footwear merchants requiring visual lookbooks, instant variant switching, and fluid size selection.</p>
             </div>
             <div className={styles.card}>
-              <h4>Jewellery &amp; Luxury Goods Retailers</h4>
+              <h3>Jewellery &amp; Luxury Goods Retailers</h3>
               <p>Fine jewellery stores, gemstone dealers, and luxury lifestyle brands requiring high-trust security protocols, appointment scheduling, and custom quote workflows.</p>
             </div>
             <div className={styles.card}>
-              <h4>B2B Manufacturers &amp; Wholesale Suppliers</h4>
+              <h3>B2B Manufacturers &amp; Wholesale Suppliers</h3>
               <p>Industrial distributors, corporate apparel providers, and bulk goods suppliers requiring tier-based pricing models, minimum order quantities, and custom invoicing.</p>
             </div>
             <div className={styles.card}>
-              <h4>Artisanal Food, Bakeries &amp; Quick Service Dining</h4>
+              <h3>Artisanal Food, Bakeries &amp; Quick Service Dining</h3>
               <p>Local culinary brands, bakeries, and cloud kitchens requiring radius-based local delivery rules, daily fresh inventory caps, and instant UPI mobile ordering.</p>
             </div>
           </div>
@@ -170,19 +193,19 @@ export default function EcommerceWebsiteDevelopmentNagpurPage() {
           </p>
           <div className={styles.gridCards}>
             <div className={styles.card}>
-              <h4>Frontend Storefront</h4>
+              <h3>Frontend Storefront</h3>
               <p>Next.js with React Server Components for instantaneous initial product page loads and near-zero JavaScript bundle sizes.</p>
             </div>
             <div className={styles.card}>
-              <h4>Backend &amp; Commerce APIs</h4>
+              <h3>Backend &amp; Commerce APIs</h3>
               <p>Scalable Node.js microservices, MedusaJS headless commerce engines, or custom Shopify Storefront API integrations.</p>
             </div>
             <div className={styles.card}>
-              <h4>Database &amp; Caching</h4>
+              <h3>Database &amp; Caching</h3>
               <p>PostgreSQL relational models for ACID transaction safety, backed by Redis in-memory caches for instant product catalog lookups.</p>
             </div>
             <div className={styles.card}>
-              <h4>Edge Media Optimization</h4>
+              <h3>Edge Media Optimization</h3>
               <p>Automated conversion of high-resolution product photography into responsive WebP and AVIF formats delivered via global CDNs.</p>
             </div>
           </div>
@@ -199,33 +222,15 @@ export default function EcommerceWebsiteDevelopmentNagpurPage() {
             <li><strong>Stage 5 — Launch, Indexing &amp; Monitoring:</strong> Production deployment on edge cloud infrastructure, Schema.org product data verification in Google Search Console, and continuous performance tracking.</li>
           </ul>
 
-          <h2>Live E-Commerce Case Studies Built by Bizleap Development</h2>
+          <ProjectsWeBuilt serviceHref="/services/ecommerce-website-development-nagpur" />
+
+          <h2>Storefront Scope, Pricing Factors &amp; Regional Service</h2>
           <p>
-            Review successful digital storefronts engineered and launched by our Nagpur team:
+            E-commerce engineering costs vary based on SKU catalog complexity, custom cart/wishlist logic, B2B vs. D2C user roles, automated GST/PDF invoice generation, and third-party payment or courier integrations. Preview indicative parameters with our{' '}
+            <Link href="/tools/website-cost-calculator" style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}>
+              E-Commerce &amp; Website Cost Estimator
+            </Link>. We partner with retail and wholesale merchants across Nagpur, Vidarbha (Amravati, Akola, Chandrapur, Wardha), Maharashtra, and pan-India.
           </p>
-          <div className={styles.gridCards}>
-            <div className={styles.card}>
-              <h4>MIRAYA</h4>
-              <p><strong>Fashion &amp; Apparel Retail:</strong> High-conversion fashion e-commerce storefront with fluid collection showcases and responsive mobile browsing.</p>
-              <Link href="/work/miraya" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', color: '#111', fontWeight: 600, marginTop: '0.75rem', textDecoration: 'underline' }}>
-                View MIRAYA Case Study <ArrowRight size={14} />
-              </Link>
-            </div>
-            <div className={styles.card}>
-              <h4>SUKO Corporate Wear</h4>
-              <p><strong>B2B &amp; Apparel Commerce:</strong> Scalable Next.js platform tailored for corporate uniform catalogues and bulk quotation inquiries.</p>
-              <Link href="/work/suko" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', color: '#111', fontWeight: 600, marginTop: '0.75rem', textDecoration: 'underline' }}>
-                View SUKO Case Study <ArrowRight size={14} />
-              </Link>
-            </div>
-            <div className={styles.card}>
-              <h4>Taubys</h4>
-              <p><strong>Food &amp; Bakery Delivery:</strong> Visual menu ordering platform with local delivery scheduling, inventory caps, and mobile payment processing.</p>
-              <Link href="/work/taubys" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', color: '#111', fontWeight: 600, marginTop: '0.75rem', textDecoration: 'underline' }}>
-                View Taubys Case Study <ArrowRight size={14} />
-              </Link>
-            </div>
-          </div>
 
           <h2>Explore Related Engineering Disciplines</h2>
           <p>
@@ -236,6 +241,11 @@ export default function EcommerceWebsiteDevelopmentNagpurPage() {
               <Link href="/services/website-development-nagpur" style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}>
                 Website Development Company in Nagpur
               </Link> — High-performance corporate websites and enterprise portals.
+            </li>
+            <li>
+              <Link href="/services/software-development-nagpur" style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}>
+                Custom Software &amp; SaaS Development in Nagpur
+              </Link> — B2B admin dashboards, inventory ERPs, and transactional APIs.
             </li>
             <li>
               <Link href="/services/mobile-app-development-nagpur" style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}>
@@ -252,10 +262,15 @@ export default function EcommerceWebsiteDevelopmentNagpurPage() {
                 Next.js Development Company
               </Link> — Headless e-commerce storefronts and high-speed API integrations.
             </li>
+            <li>
+              <Link href="/industries" style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}>
+                Industries We Serve
+              </Link> — See builds across fashion, corporate wear, jewellery, bakery, and pharmacy commerce.
+            </li>
           </ul>
 
           <div style={{ marginTop: '2.5rem', padding: '1.5rem', background: '#f8f9fa', borderRadius: '12px', border: '1px solid #eaeaea' }}>
-            <h4 style={{ margin: '0 0 0.5rem', fontSize: '1.1rem', fontWeight: 700 }}>Need Paid Ad Funnels or Meta Ads for Your Store?</h4>
+            <h3 style={{ margin: '0 0 0.5rem', fontSize: '1.1rem', fontWeight: 700 }}>Need Paid Ad Funnels or Meta Ads for Your Store?</h3>
             <p style={{ margin: 0, fontSize: '0.925rem', color: '#555', lineHeight: 1.6 }}>
               Bizleap Development focuses purely on commerce engineering and technical infrastructure. For performance advertising, Meta Ads campaigns, and Google Shopping management, our clients partner with our sister agency{' '}
               <a 
@@ -270,11 +285,11 @@ export default function EcommerceWebsiteDevelopmentNagpurPage() {
           </div>
 
           <div className={styles.ctaRow} style={{ marginTop: '3rem' }}>
-            <Link href="/contact" className={styles.primaryCta}>
+            <Link href="/contact?service=ecommerce-development" className={styles.primaryCta}>
               Start Your E-Commerce Store Build
             </Link>
-            <Link href="/services" className={styles.secondaryCta}>
-              Explore All Services
+            <Link href="/tools/website-cost-calculator" className={styles.secondaryCta}>
+              Estimate Store Budget
             </Link>
           </div>
         </article>

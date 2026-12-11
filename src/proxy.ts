@@ -6,10 +6,15 @@ export function proxy(request: NextRequest) {
   const proto = request.headers.get('x-forwarded-proto');
   const { pathname, search } = request.nextUrl;
 
-  const isBareDomain = host === 'bizdevelopment.in';
-  const isHttp = proto === 'http';
+  const isLocalHost =
+    host.startsWith('localhost') ||
+    host.startsWith('127.0.0.1') ||
+    host.startsWith('[::1]');
 
-  // 1. Redirect bare domain or http requests to https://www.bizdevelopment.in (strip trailing slash in single hop)
+  const isBareDomain = host === 'bizdevelopment.in';
+  const isHttp = proto === 'http' && !isLocalHost;
+
+  // 1. Redirect bare domain or non-local http requests to https://www.bizdevelopment.in (single hop)
   if (isBareDomain || isHttp) {
     const cleanPath = pathname.length > 1 && pathname.endsWith('/') ? pathname.replace(/\/+$/, '') : pathname;
     const targetUrl = new URL(`${cleanPath}${search}`, 'https://www.bizdevelopment.in');

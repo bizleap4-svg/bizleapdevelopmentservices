@@ -9,20 +9,20 @@ export default function CustomCursor() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Disable custom cursor on mobile
-    if (window.matchMedia("(max-width: 1024px)").matches) return;
-    setIsVisible(true);
-
-    const updateMousePosition = (e: MouseEvent) => {
+    const mediaQuery = window.matchMedia('(max-width: 1024px)');
+    const handlePointerMove = (e: MouseEvent) => {
+      if (mediaQuery.matches) return;
+      setIsVisible(true);
       setMousePosition({ x: e.clientX, y: e.clientY });
     };
 
     const handleMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
       if (
-        target.tagName.toLowerCase() === 'a' || 
-        target.tagName.toLowerCase() === 'button' || 
-        target.closest('a') || 
+        target.tagName.toLowerCase() === 'a' ||
+        target.tagName.toLowerCase() === 'button' ||
+        target.closest('a') ||
         target.closest('button') ||
         window.getComputedStyle(target).cursor === 'pointer'
       ) {
@@ -32,11 +32,11 @@ export default function CustomCursor() {
       }
     };
 
-    window.addEventListener('mousemove', updateMousePosition);
-    window.addEventListener('mouseover', handleMouseOver);
+    window.addEventListener('mousemove', handlePointerMove, { passive: true });
+    window.addEventListener('mouseover', handleMouseOver, { passive: true });
 
     return () => {
-      window.removeEventListener('mousemove', updateMousePosition);
+      window.removeEventListener('mousemove', handlePointerMove);
       window.removeEventListener('mouseover', handleMouseOver);
     };
   }, []);
