@@ -304,7 +304,7 @@ function ContactFormInner() {
 
 export default function ContactForm() {
   return (
-    <Suspense fallback={<div style={{ padding: '1rem 0', color: '#595959' }}>Loading project inquiry form...</div>}>
+    <Suspense fallback={<ContactFormFields key=":" initialService="" initialScope="" />}>
       <ContactFormInner />
     </Suspense>
   );
