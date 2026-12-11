@@ -104,6 +104,8 @@ export default function GlobalSchema() {
         '@id': `${SITE_URL}/#professionalservice`,
         name: BRAND_NAME,
         alternateName: [WEBSITE_NAME, `${WEBSITE_NAME} by Bizleap`],
+        description:
+          'Bizleap Development provides website development, custom software development, mobile app development, e-commerce development, and IT services in Nagpur, Maharashtra.',
         image: `${SITE_URL}/images/bizleap_laptop_mockup.jpg`,
         url: `${SITE_URL}/`,
         telephone: CONTACT_PHONE_ALT_CLEAN,
