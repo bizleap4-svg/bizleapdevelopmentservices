@@ -4,6 +4,7 @@ import {
   LEGAL_NAME,
   ALT_BRAND_NAME,
   WEBSITE_NAME,
+  BRAND_NAME,
   CONTACT_PHONE_CLEAN,
   CONTACT_PHONE_ALT_CLEAN,
   CONTACT_EMAIL,
@@ -25,6 +26,19 @@ export default function GlobalSchema() {
         alternateName: ALT_BRAND_NAME,
         legalName: LEGAL_NAME,
         url: `${SITE_URL}/`,
+        brand: {
+          '@id': `${SITE_URL}/#brand`,
+        },
+        knowsAbout: [
+          'Custom Website Development',
+          'Next.js App Router Engineering',
+          'React and TypeScript Web Applications',
+          'Custom Software and SaaS Development',
+          'E-Commerce Storefront Architecture',
+          'React Native and Flutter Mobile App Development',
+          'UI/UX Design Systems',
+          'Technical SEO and Core Web Vitals Optimization',
+        ],
         logo: {
           '@type': 'ImageObject',
           '@id': `${SITE_URL}/#logo`,
@@ -97,6 +111,9 @@ export default function GlobalSchema() {
         telephone: CONTACT_PHONE_ALT_CLEAN,
         email: CONTACT_EMAIL,
         priceRange: '₹₹',
+        brand: {
+          '@id': `${SITE_URL}/#brand`,
+        },
         parentOrganization: {
           '@type': 'Organization',
           '@id': SOCIAL_LINKS.parentOrgId,
@@ -194,6 +211,16 @@ export default function GlobalSchema() {
             },
           ],
         },
+      },
+      {
+        '@type': 'Brand',
+        '@id': `${SITE_URL}/#brand`,
+        name: BRAND_NAME,
+        alternateName: ALT_BRAND_NAME,
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/logo-dark.png`,
+        description:
+          'Engineering and software development brand operating across Nagpur, Vidarbha, Maharashtra, and India.',
       },
     ],
   };

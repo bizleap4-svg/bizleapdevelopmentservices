@@ -64,6 +64,7 @@ export default function AboutPage() {
         name: VERIFIED_CONTRIBUTORS.praveer.name,
         url: VERIFIED_CONTRIBUTORS.praveer.url,
         jobTitle: VERIFIED_CONTRIBUTORS.praveer.jobTitle,
+        sameAs: VERIFIED_CONTRIBUTORS.praveer.sameAs,
       },
       address: {
         '@type': 'PostalAddress',
@@ -138,8 +139,17 @@ export default function AboutPage() {
                 style={{ fontWeight: 600, textDecoration: 'underline', color: '#111' }}
               >
                 {VERIFIED_CONTRIBUTORS.praveer.name} (Web Developer &amp; Performance Marketer)
+              </a>{' '}
+              (see his{' '}
+              <a
+                href="https://www.bizleap.in/authors/praveer-tarudkar"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ fontWeight: 600, textDecoration: 'underline', color: '#111' }}
+              >
+                official Bizleap author profile
               </a>
-              , contributing across client web builds (including MIRAYA, SUKO, and Chemora) and paid acquisition workflows.
+              ), contributing across client web builds (including MIRAYA, SUKO, and Chemora) and paid acquisition workflows.
             </li>
           </ul>
 

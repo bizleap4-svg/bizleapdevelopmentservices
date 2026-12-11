@@ -5,6 +5,7 @@ import SmoothScroll from '@/components/layout/SmoothScroll';
 import DynamicTitle from '@/components/ui/DynamicTitle';
 import GlobalSchema from '@/components/seo/GlobalSchema';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
+import AiReferralTracker from '@/components/analytics/AiReferralTracker';
 import { SITE_URL, BRAND_NAME, WEBSITE_NAME } from '@/config/site';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -117,6 +118,7 @@ export default function RootLayout({
       </head>
       <body suppressHydrationWarning>
         <GoogleAnalytics />
+        <AiReferralTracker />
         <DynamicTitle />
         <SmoothScroll>
           {children}

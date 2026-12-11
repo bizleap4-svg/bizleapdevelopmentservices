@@ -5,6 +5,7 @@ import Footer from '@/components/layout/Footer';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import FAQSection, { FAQ } from '@/components/ui/FAQSection';
 import ProjectsWeBuilt from '@/components/services/ProjectsWeBuilt';
+import AeoQuickAnswer from '@/components/seo/AeoQuickAnswer';
 import { SITE_URL, SITE_NAME, BRAND_NAME, SOCIAL_LINKS } from '@/config/site';
 import styles from '../service-page.module.css';
 
@@ -118,6 +119,21 @@ export default function UiUxDesignNagpurPage() {
         </header>
 
         <article className={styles.bodyContent}>
+          <AeoQuickAnswer
+            question="What Deliverables Are Included in a Commercial UI/UX Design Sprint?"
+            answer="A focused UI/UX engagement takes 1 to 3 weeks and produces user journey maps, responsive desktop and mobile wireframes, accessible typography and color tokens, and an interactive clickable Figma prototype ready for frontend handoff—preventing expensive rework before engineering begins."
+            table={{
+              caption: 'UI/UX Design Sprint Phases and Tangible Deliverables',
+              headers: ['Design Stage', 'Primary Deliverable', 'Engineering & Business Purpose'],
+              rows: [
+                ['Information Architecture', 'Sitemap, role journeys, and primary conversion wireframes', 'Aligns stakeholders on flows before investing in backend build'],
+                ['Design System Tokens', 'WCAG-tested palette, font scale, spacing, and button states', 'Ensures accessible contrast and consistent CSS component tokens'],
+                ['Interactive Prototype', 'Clickable desktop and mobile Figma flows for key screens', 'Allows real stakeholder and buyer walkthroughs prior to code'],
+                ['Developer Handoff', 'Annotated layouts, breakpoints, and SVG/asset export kit', 'Speeds up Next.js / React implementation with zero ambiguity'],
+              ],
+            }}
+          />
+
           <h2>Design as a Strategic Driver of Commercial Conversion</h2>
           <p>
             An interface is never just decoration; it is the functional medium through which your customers experience your business. When users arrive on your web application or mobile app, they form an unconscious judgment regarding your credibility within 50 milliseconds. If the visual hierarchy is cluttered, the typography difficult to scan, or the primary call-to-action ambiguous, visitors abandon the platform before discovering your products or services.

@@ -5,6 +5,7 @@ import Footer from '@/components/layout/Footer';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import FAQSection, { FAQ } from '@/components/ui/FAQSection';
 import CostCalculator from './CostCalculator';
+import AeoQuickAnswer from '@/components/seo/AeoQuickAnswer';
 import { SITE_URL, BRAND_NAME } from '@/config/site';
 import styles from '../../services/service-page.module.css';
 
@@ -97,6 +98,23 @@ export default function WebsiteCostCalculatorPage() {
         </header>
 
         <CostCalculator />
+
+        <AeoQuickAnswer
+          question="What Is the Typical Website, App & Software Cost in Nagpur and India?"
+          answer="Indicative starting budgets for custom engineering by BizDevelopment range from ₹20,000–₹50,000 for focused UI/UX design sprints and ₹25,000–₹55,000 for custom corporate websites, up to ₹60,000–₹1,40,000 for custom e-commerce storefronts and ₹90,000–₹2,20,000+ for multi-role software or SaaS systems (excluding GST and third-party API/cloud hosting fees)."
+          table={{
+            caption: 'Indicative engineering cost and timeline planning reference by project type',
+            headers: ['Solution Type', 'Core Stack / Scope', 'Indicative Bracket (INR)', 'Typical Delivery'],
+            rows: [
+              ['UI/UX Design Sprint', 'Figma wireframes, tokens, interactive clickable prototype', '₹20,000 – ₹50,000', '1–3 weeks'],
+              ['Business Website', 'Responsive Next.js/React pages, semantic SEO, contact/WhatsApp routing', '₹25,000 – ₹55,000', '2–4 weeks'],
+              ['Next.js Web App / Migration', 'App Router SSR/SSG, 1:1 301 redirect rules, CWV tuning', '₹45,000 – ₹95,000', '3–6 weeks'],
+              ['Custom E-Commerce Store', 'Catalog filters, cart, Razorpay/Stripe gateway, admin dashboard', '₹60,000 – ₹1,40,000', '4–8 weeks'],
+              ['Mobile App (iOS & Android)', 'React Native / Flutter app with cloud APIs and store submission', '₹85,000 – ₹2,10,000+', '5–10+ weeks'],
+              ['Custom Software / SaaS / CRM', 'Role-based accounts, PostgreSQL/Node APIs, workflow automation', '₹90,000 – ₹2,20,000+', '5–10+ weeks'],
+            ],
+          }}
+        />
 
         <article className={styles.bodyContent}>
           <h2>What Drives Software &amp; Website Cost in Nagpur and India?</h2>

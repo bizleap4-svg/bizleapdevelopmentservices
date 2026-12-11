@@ -1,4 +1,44 @@
+# Crawl Policy — BizDevelopment (https://www.bizdevelopment.in/)
+# Keep legal utility pages crawlable so search engines observe meta noindex,follow cleanly.
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Search Discovery & Live Answer Grounding Bots
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Foundation Model Training Tokens (currently allowed for entity visibility;
+# switch to Disallow: / here if the owner chooses to opt out of training datasets)
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
 User-agent: *
 Allow: /
+Disallow: /api/
 
 Sitemap: https://www.bizdevelopment.in/sitemap.xml

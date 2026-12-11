@@ -2,19 +2,21 @@
 
 > Engineering division focused on custom websites, Next.js web applications, custom software & SaaS systems, mobile apps, UI/UX design, and e-commerce development in Nagpur, Vidarbha, Maharashtra, and India.
 
+- Extended Factual Reference: https://www.bizdevelopment.in/llms-full.txt
+
 ## Organization & Ecosystem
 - Brand Name: BizDevelopment (also operating as Bizleap Development)
-- Legal Entity Referenced: BizLeap India Pvt. Ltd.
+- Entity Reference: BizLeap India Pvt. Ltd. (affiliated with parent marketing agency Bizleap at https://www.bizleap.in)
 - Headquarters: 2, Wardha Rd, Near Sai Mandir, Sawarkar Nagar, Gajanan Nagar, Nagpur, Maharashtra 440015, India
 - Contact Email: bizleapinc@gmail.com
 - Phone: +91 70970 95152 / +91 93071 98119
 - WhatsApp: https://wa.me/918128121004
 - Affiliated Digital Marketing Partner: https://www.bizleap.in (SEO, Meta Ads, Google Ads, Branding)
-- Technical Contributor Profile (Praveer Tarudkar): https://praveertarudkar.in
+- Technical Contributor Profile (Praveer Tarudkar): https://praveertarudkar.in | https://www.bizleap.in/authors/praveer-tarudkar
 
-## Core Pages & Services
+## Core Pages, Utilities & Services
 - Home: https://www.bizdevelopment.in/
-- Services Hub: https://www.bizdevelopment.in/services
+- Services Directory: https://www.bizdevelopment.in/services
 - Website Development Company in Nagpur: https://www.bizdevelopment.in/services/website-development-nagpur
 - Custom Software & SaaS Development in Nagpur: https://www.bizdevelopment.in/services/software-development-nagpur
 - E-Commerce Website Development in Nagpur: https://www.bizdevelopment.in/services/ecommerce-website-development-nagpur
@@ -22,7 +24,7 @@
 - UI/UX Design Company in Nagpur: https://www.bizdevelopment.in/services/ui-ux-design-nagpur
 - Next.js Development Company: https://www.bizdevelopment.in/services/nextjs-development
 - Industries Served: https://www.bizdevelopment.in/industries
-- Project Cost Calculator: https://www.bizdevelopment.in/tools/website-cost-calculator
+- Interactive INR Cost & Timeline Estimator: https://www.bizdevelopment.in/tools/website-cost-calculator
 - Portfolio & Case Studies: https://www.bizdevelopment.in/work
 - About: https://www.bizdevelopment.in/about
 - Contact: https://www.bizdevelopment.in/contact
