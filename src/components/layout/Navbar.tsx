@@ -16,7 +16,7 @@ export default function Navbar() {
       <div className={styles.container}>
         <div className={styles.logo}>
           <Link href="/" style={{ display: 'flex', alignItems: 'center' }} aria-label="BizDevelopment by Bizleap Home">
-            <Image src="/logo-dark.png" alt="BizDevelopment by Bizleap Logo" width={150} height={40} style={{ objectFit: 'contain' }} priority />
+            <Image src="/logo-dark.png" alt="BizDevelopment by Bizleap Logo" width={150} height={40} style={{ objectFit: 'contain' }} loading="eager" />
           </Link>
         </div>
         
@@ -33,7 +33,7 @@ export default function Navbar() {
           <a
             href={`tel:${CONTACT_PHONE_CLEAN}`}
             className={styles.secondaryButton}
-            aria-label={`Call Bizleap Development at ${CONTACT_PHONE}`}
+            aria-label={`Let's Talk — Call Bizleap Development at ${CONTACT_PHONE}`}
             onClick={() => trackEvent('phone_click', { location: 'navbar_desktop', phone_number: CONTACT_PHONE_CLEAN })}
           >
             <Phone size={14} aria-hidden="true" /> Let&apos;s Talk

@@ -32,7 +32,7 @@ export default function HomePortfolioShowcase() {
             className={`${styles.filterSelectHeader} ${isDropdownOpen ? styles.filterSelectHeaderOpen : ''}`}
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
             aria-expanded={isDropdownOpen}
-            aria-label="Filter portfolio builds by industry category"
+            aria-label={`${activeCategory === 'All' ? 'ALL WORK' : activeCategory} — Filter portfolio builds by category`}
           >
             <span>{activeCategory === 'All' ? 'ALL WORK' : activeCategory}</span>
             <ChevronDown

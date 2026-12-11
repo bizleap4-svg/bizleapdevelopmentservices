@@ -57,7 +57,7 @@ export default function WorkGallery() {
           className={`${pageStyles.filterSelectHeader} ${isDropdownOpen ? pageStyles.filterSelectHeaderOpen : ''}`}
           onClick={() => setIsDropdownOpen(!isDropdownOpen)}
           aria-expanded={isDropdownOpen}
-          aria-label="Filter work by industry category"
+          aria-label={`${activeCategory === 'All' ? 'ALL WORK' : activeCategory} — Filter work by category`}
         >
           <span>{activeCategory === 'All' ? 'ALL WORK' : activeCategory}</span>
           <ChevronDown
@@ -110,7 +110,8 @@ export default function WorkGallery() {
                     height={1080}
                     style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '12px' }}
                     sizes="(max-width: 1024px) 100vw, 60vw"
-                    priority={idx < 2}
+                    loading={idx === 0 ? 'eager' : undefined}
+                    fetchPriority={idx === 0 ? 'high' : undefined}
                   />
                 </Link>
               </div>
