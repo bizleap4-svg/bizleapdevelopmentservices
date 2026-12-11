@@ -18,6 +18,7 @@ import {
   CONTACT_EMAIL,
   ADDRESS,
   GBP_URL,
+  GBP_SHARE_URL,
   SOCIAL_LINKS,
 } from '@/config/site';
 import styles from '../services/service-page.module.css';
@@ -59,9 +60,9 @@ export default function ContactPage() {
       '@type': ['LocalBusiness', 'ProfessionalService'],
       '@id': `${SITE_URL}/#professionalservice`,
       name: BRAND_NAME,
-      alternateName: WEBSITE_NAME,
+      alternateName: [WEBSITE_NAME, 'Bizleap — Software Development & IT Services'],
       url: `${SITE_URL}/`,
-      telephone: CONTACT_PHONE_ALT_CLEAN,
+      telephone: CONTACT_PHONE_CLEAN,
       email: CONTACT_EMAIL,
       parentOrganization: {
         '@type': 'Organization',
@@ -69,7 +70,11 @@ export default function ContactPage() {
         name: LEGAL_NAME,
         url: SOCIAL_LINKS.marketingPartner,
       },
-      ...(GBP_URL ? { sameAs: [GBP_URL], hasMap: GBP_URL } : {}),
+      sameAs: [
+        ...(GBP_URL ? [GBP_URL] : []),
+        ...(GBP_SHARE_URL ? [GBP_SHARE_URL] : []),
+      ],
+      ...(GBP_URL ? { hasMap: GBP_URL } : {}),
       address: {
         '@type': 'PostalAddress',
         streetAddress: ADDRESS.streetAddress,

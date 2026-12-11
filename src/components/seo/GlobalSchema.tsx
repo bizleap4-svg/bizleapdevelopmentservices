@@ -11,6 +11,7 @@ import {
   ADDRESS,
   SOCIAL_LINKS,
   GBP_URL,
+  GBP_SHARE_URL,
   VERIFIED_CONTRIBUTORS,
 } from '@/config/site';
 
@@ -103,12 +104,16 @@ export default function GlobalSchema() {
         '@type': ['LocalBusiness', 'ProfessionalService'],
         '@id': `${SITE_URL}/#professionalservice`,
         name: BRAND_NAME,
-        alternateName: [WEBSITE_NAME, `${WEBSITE_NAME} by Bizleap`],
+        alternateName: [
+          WEBSITE_NAME,
+          `${WEBSITE_NAME} by Bizleap`,
+          'Bizleap — Software Development & IT Services',
+        ],
         description:
           'Bizleap Development provides website development, custom software development, mobile app development, e-commerce development, and IT services in Nagpur, Maharashtra.',
         image: `${SITE_URL}/images/bizleap_laptop_mockup.jpg`,
         url: `${SITE_URL}/`,
-        telephone: CONTACT_PHONE_ALT_CLEAN,
+        telephone: CONTACT_PHONE_CLEAN,
         email: CONTACT_EMAIL,
         priceRange: '₹₹',
         brand: {
@@ -122,8 +127,25 @@ export default function GlobalSchema() {
         },
         sameAs: [
           ...(GBP_URL ? [GBP_URL] : []),
+          ...(GBP_SHARE_URL ? [GBP_SHARE_URL] : []),
         ],
         ...(GBP_URL ? { hasMap: GBP_URL } : {}),
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: [
+              'Monday',
+              'Tuesday',
+              'Wednesday',
+              'Thursday',
+              'Friday',
+              'Saturday',
+              'Sunday',
+            ],
+            opens: '00:00',
+            closes: '23:59',
+          },
+        ],
         address: {
           '@type': 'PostalAddress',
           streetAddress: ADDRESS.streetAddress,
