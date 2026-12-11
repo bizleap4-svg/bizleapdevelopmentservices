@@ -1,13 +1,14 @@
-# Crawl Policy — BizDevelopment (https://www.bizdevelopment.in/)
-# Keep legal utility pages crawlable so search engines observe meta noindex,follow cleanly.
+# Crawler Access Policy — BizDevelopment (https://www.bizdevelopment.in/)
+# Distinguishes search indexing / live answer grounding from foundation model training.
+# Note: Legal utility pages stay crawlable so bots observe HTML <meta robots="noindex, follow">.
 
+# Search Engine & Live AI Citation Crawlers (Allowed for discovery & attribution)
 User-agent: Googlebot
 Allow: /
 
 User-agent: Bingbot
 Allow: /
 
-# Search Discovery & Live Answer Grounding Bots
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -26,19 +27,19 @@ Allow: /
 User-agent: Claude-User
 Allow: /
 
-# Foundation Model Training Tokens (currently allowed for entity visibility;
-# switch to Disallow: / here if the owner chooses to opt out of training datasets)
+# Foundation Model Training Crawlers (Opted out by default; owner may switch to Allow: / if approved)
 User-agent: GPTBot
-Allow: /
+Disallow: /
 
 User-agent: Google-Extended
-Allow: /
+Disallow: /
 
 User-agent: ClaudeBot
-Allow: /
+Disallow: /
 
 User-agent: *
 Allow: /
 Disallow: /api/
 
 Sitemap: https://www.bizdevelopment.in/sitemap.xml
+
