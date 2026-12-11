@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
+import AeoQuickAnswer from '@/components/seo/AeoQuickAnswer';
 import { SITE_URL, BRAND_NAME } from '@/config/site';
 import styles from '../services/service-page.module.css';
 
@@ -152,6 +153,22 @@ export default function IndustriesPage() {
         </header>
 
         <article className={styles.bodyContent}>
+          <AeoQuickAnswer
+            question="Which Development Solutions Suit Startups vs. Established Businesses Across Sectors?"
+            answer="Early-stage startups typically launch fastest with focused corporate websites, React + Vite SaaS/D2C MVPs (`Form 6 / NutriHue`), or UI/UX prototypes, while established retail, healthcare, manufacturing, and multi-branch firms rely on Next.js storefronts (`MIRAYA`, `Genekon`), custom B2B catalogs (`Chemora`), and integrated CRM/automation portals."
+            table={{
+              caption: 'Recommended digital solution architectures by industry vertical and company stage',
+              headers: ['Industry Sector', 'Startup / MVP Focus', 'Established Enterprise Architecture', 'Portfolio Reference'],
+              rows: [
+                ['Fashion & Apparel', 'Focused D2C catalog + Razorpay checkout', 'Multi-collection Next.js + Cloudinary + admin ERP sync', 'MIRAYA, SUKO'],
+                ['Healthcare & Pharmacy', 'Dietary / supplement portal + account tracking', 'B2B wholesale ordering, prescription upload, Drizzle/PG', 'Genekon, Form 6'],
+                ['Education & Training', 'Fast responsive course catalog + inquiry forms', 'Curriculum portals, module video UX & CRM lead routing', 'ASMA'],
+                ['Industrial & Chemicals', 'Structured B2B product sheet & RFQ portal', 'Global export reach map, filterable glossary & Zustand UI', 'Chemora'],
+                ['Design & Architecture', 'Interactive portfolio showcase + room estimator', 'Custom quote calculator + Twilio SMS & email workflows', 'Art Interiorz'],
+              ],
+            }}
+          />
+
           <h2>Sector-Specific Architectures Backed by Real Builds</h2>
           <p>
             Rather than duplicating generic templates across sectors, we engineer workflows specific to each industry&apos;s regulatory, operational, and conversion requirements. Review verified project examples per vertical below:

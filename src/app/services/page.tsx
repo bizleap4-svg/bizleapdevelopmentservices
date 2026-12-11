@@ -22,6 +22,7 @@ import {
 import Image from 'next/image';
 import Link from 'next/link';
 import FAQSection from '@/components/ui/FAQSection';
+import AeoQuickAnswer from '@/components/seo/AeoQuickAnswer';
 import { SITE_URL, SITE_NAME } from '@/config/site';
 
 export const metadata: Metadata = {
@@ -270,7 +271,8 @@ export default function ServicesPage() {
               alt="Bizleap Development Services Hero Background"
               fill
               className={styles.servicesHeroImage}
-              priority
+              loading="eager"
+              fetchPriority="high"
             />
           </div>
           <div className={styles.heroSplitGrid} style={{ minHeight: '100vh', alignItems: 'center' }}>
@@ -289,6 +291,24 @@ export default function ServicesPage() {
 
         {/* Premium Bento Grid Layout */}
         <section className={styles.bentoGridSection}>
+          <div className="container" style={{ marginBottom: '2.5rem' }}>
+            <AeoQuickAnswer
+              question="What Engineering Services Does Bizleap Development Provide?"
+              answer="Bizleap Development designs and engineers six core software deliverables from its Nagpur office and remotely across India: custom business websites, B2B/SaaS custom software and REST APIs, custom e-commerce storefronts, React Native/Flutter mobile apps, Figma UI/UX design systems, and Next.js SEO migrations."
+              table={{
+                caption: 'Core engineering services, verified technologies, and ideal business stage',
+                headers: ['Service Line', 'Primary Stack', 'Best Fit Stage'],
+                rows: [
+                  ['Website Development', 'Next.js, React, TypeScript, CSS Modules', 'SMEs, corporate brands, educational institutes'],
+                  ['Custom Software & SaaS', 'Node.js, Express, PostgreSQL, Prisma / Drizzle', 'Wholesalers, B2B operations, SaaS MVPs'],
+                  ['E-Commerce Storefronts', 'Next.js, React, Razorpay / Stripe, Cloudinary', 'D2C apparel, pharmacy & wholesale commerce'],
+                  ['Mobile App Development', 'React Native, Flutter, REST / Cloud APIs', 'Startups, field operations, consumer apps'],
+                  ['UI/UX Design Sprints', 'Figma wireframes, design tokens, prototypes', 'Pre-build product scoping & redesigns'],
+                  ['Next.js Engineering', 'Next.js App Router, SSG/SSR, 301/308 redirects', 'Core Web Vitals & WordPress/PHP migrations'],
+                ],
+              }}
+            />
+          </div>
           <div className={styles.bentoGrid}>
             {services.map((s, idx) => (
               <div key={idx} className={styles.bentoCard}>
