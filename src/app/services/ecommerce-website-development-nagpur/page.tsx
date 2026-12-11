@@ -6,7 +6,6 @@ import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import FAQSection, { FAQ } from '@/components/ui/FAQSection';
 import ProjectsWeBuilt from '@/components/services/ProjectsWeBuilt';
 import { SITE_URL, SITE_NAME, BRAND_NAME, SOCIAL_LINKS } from '@/config/site';
-import { ShoppingCart, CreditCard, ShieldCheck, Zap, Layers, RefreshCw, BarChart3, Truck } from 'lucide-react';
 import styles from '../service-page.module.css';
 
 export const metadata: Metadata = {
@@ -65,6 +64,7 @@ export default function EcommerceWebsiteDevelopmentNagpurPage() {
     '@type': 'Service',
     '@id': `${SITE_URL}/services/ecommerce-website-development-nagpur#service`,
     name: 'E-Commerce Website Development Company in Nagpur',
+    url: `${SITE_URL}/services/ecommerce-website-development-nagpur`,
     serviceType: 'E-Commerce Development',
     provider: {
       '@type': 'Organization',
@@ -72,10 +72,16 @@ export default function EcommerceWebsiteDevelopmentNagpurPage() {
       name: SITE_NAME,
       url: `${SITE_URL}/`,
     },
-    areaServed: {
-      '@type': 'City',
-      name: 'Nagpur',
-    },
+    areaServed: [
+      { '@type': 'City', name: 'Nagpur' },
+      { '@type': 'City', name: 'Wardha' },
+      { '@type': 'City', name: 'Amravati' },
+      { '@type': 'City', name: 'Chandrapur' },
+      { '@type': 'City', name: 'Akola' },
+      { '@type': 'AdministrativeArea', name: 'Vidarbha' },
+      { '@type': 'State', name: 'Maharashtra' },
+      { '@type': 'Country', name: 'India' },
+    ],
     description:
       'Custom e-commerce website development, headless commerce storefronts, payment gateway integrations, and online retail architectures in Nagpur, Maharashtra.',
   };
@@ -102,7 +108,7 @@ export default function EcommerceWebsiteDevelopmentNagpurPage() {
             Bizleap Development engineers high-performance, conversion-focused e-commerce storefronts and custom retail platforms. We build lightning-fast online stores equipped with seamless payment gateways, automated inventory management, and intuitive mobile checkouts that maximize average order value.
           </p>
           <div className={styles.ctaRow}>
-            <Link href="/contact" className={styles.primaryCta}>
+            <Link href="/contact?service=ecommerce-development" className={styles.primaryCta}>
               Discuss Your E-Commerce Store
             </Link>
             <Link href="/work" className={styles.secondaryCta}>
@@ -126,19 +132,19 @@ export default function EcommerceWebsiteDevelopmentNagpurPage() {
           </p>
           <div className={styles.gridCards}>
             <div className={styles.card}>
-              <h4>Direct-to-Consumer (DTC) Fashion &amp; Apparel Brands</h4>
+              <h3>Direct-to-Consumer (DTC) Fashion &amp; Apparel Brands</h3>
               <p>Clothing brands, boutique ethnic wear labels, and footwear merchants requiring visual lookbooks, instant variant switching, and fluid size selection.</p>
             </div>
             <div className={styles.card}>
-              <h4>Jewellery &amp; Luxury Goods Retailers</h4>
+              <h3>Jewellery &amp; Luxury Goods Retailers</h3>
               <p>Fine jewellery stores, gemstone dealers, and luxury lifestyle brands requiring high-trust security protocols, appointment scheduling, and custom quote workflows.</p>
             </div>
             <div className={styles.card}>
-              <h4>B2B Manufacturers &amp; Wholesale Suppliers</h4>
+              <h3>B2B Manufacturers &amp; Wholesale Suppliers</h3>
               <p>Industrial distributors, corporate apparel providers, and bulk goods suppliers requiring tier-based pricing models, minimum order quantities, and custom invoicing.</p>
             </div>
             <div className={styles.card}>
-              <h4>Artisanal Food, Bakeries &amp; Quick Service Dining</h4>
+              <h3>Artisanal Food, Bakeries &amp; Quick Service Dining</h3>
               <p>Local culinary brands, bakeries, and cloud kitchens requiring radius-based local delivery rules, daily fresh inventory caps, and instant UPI mobile ordering.</p>
             </div>
           </div>
@@ -171,19 +177,19 @@ export default function EcommerceWebsiteDevelopmentNagpurPage() {
           </p>
           <div className={styles.gridCards}>
             <div className={styles.card}>
-              <h4>Frontend Storefront</h4>
+              <h3>Frontend Storefront</h3>
               <p>Next.js with React Server Components for instantaneous initial product page loads and near-zero JavaScript bundle sizes.</p>
             </div>
             <div className={styles.card}>
-              <h4>Backend &amp; Commerce APIs</h4>
+              <h3>Backend &amp; Commerce APIs</h3>
               <p>Scalable Node.js microservices, MedusaJS headless commerce engines, or custom Shopify Storefront API integrations.</p>
             </div>
             <div className={styles.card}>
-              <h4>Database &amp; Caching</h4>
+              <h3>Database &amp; Caching</h3>
               <p>PostgreSQL relational models for ACID transaction safety, backed by Redis in-memory caches for instant product catalog lookups.</p>
             </div>
             <div className={styles.card}>
-              <h4>Edge Media Optimization</h4>
+              <h3>Edge Media Optimization</h3>
               <p>Automated conversion of high-resolution product photography into responsive WebP and AVIF formats delivered via global CDNs.</p>
             </div>
           </div>
@@ -202,6 +208,14 @@ export default function EcommerceWebsiteDevelopmentNagpurPage() {
 
           <ProjectsWeBuilt serviceHref="/services/ecommerce-website-development-nagpur" />
 
+          <h2>Storefront Scope, Pricing Factors &amp; Regional Service</h2>
+          <p>
+            E-commerce engineering costs vary based on SKU catalog complexity, custom cart/wishlist logic, B2B vs. D2C user roles, automated GST/PDF invoice generation, and third-party payment or courier integrations. Preview indicative parameters with our{' '}
+            <Link href="/tools/website-cost-calculator" style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}>
+              E-Commerce &amp; Website Cost Estimator
+            </Link>. We partner with retail and wholesale merchants across Nagpur, Vidarbha (Amravati, Akola, Chandrapur, Wardha), Maharashtra, and pan-India.
+          </p>
+
           <h2>Explore Related Engineering Disciplines</h2>
           <p>
             Complement your e-commerce platform with our specialized software services:
@@ -211,6 +225,11 @@ export default function EcommerceWebsiteDevelopmentNagpurPage() {
               <Link href="/services/website-development-nagpur" style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}>
                 Website Development Company in Nagpur
               </Link> — High-performance corporate websites and enterprise portals.
+            </li>
+            <li>
+              <Link href="/services/software-development-nagpur" style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}>
+                Custom Software &amp; SaaS Development in Nagpur
+              </Link> — B2B admin dashboards, inventory ERPs, and transactional APIs.
             </li>
             <li>
               <Link href="/services/mobile-app-development-nagpur" style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}>
@@ -227,10 +246,15 @@ export default function EcommerceWebsiteDevelopmentNagpurPage() {
                 Next.js Development Company
               </Link> — Headless e-commerce storefronts and high-speed API integrations.
             </li>
+            <li>
+              <Link href="/industries" style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}>
+                Industries We Serve
+              </Link> — See builds across fashion, corporate wear, jewellery, bakery, and pharmacy commerce.
+            </li>
           </ul>
 
           <div style={{ marginTop: '2.5rem', padding: '1.5rem', background: '#f8f9fa', borderRadius: '12px', border: '1px solid #eaeaea' }}>
-            <h4 style={{ margin: '0 0 0.5rem', fontSize: '1.1rem', fontWeight: 700 }}>Need Paid Ad Funnels or Meta Ads for Your Store?</h4>
+            <h3 style={{ margin: '0 0 0.5rem', fontSize: '1.1rem', fontWeight: 700 }}>Need Paid Ad Funnels or Meta Ads for Your Store?</h3>
             <p style={{ margin: 0, fontSize: '0.925rem', color: '#555', lineHeight: 1.6 }}>
               Bizleap Development focuses purely on commerce engineering and technical infrastructure. For performance advertising, Meta Ads campaigns, and Google Shopping management, our clients partner with our sister agency{' '}
               <a 
@@ -245,11 +269,11 @@ export default function EcommerceWebsiteDevelopmentNagpurPage() {
           </div>
 
           <div className={styles.ctaRow} style={{ marginTop: '3rem' }}>
-            <Link href="/contact" className={styles.primaryCta}>
+            <Link href="/contact?service=ecommerce-development" className={styles.primaryCta}>
               Start Your E-Commerce Store Build
             </Link>
-            <Link href="/services" className={styles.secondaryCta}>
-              Explore All Services
+            <Link href="/tools/website-cost-calculator" className={styles.secondaryCta}>
+              Estimate Store Budget
             </Link>
           </div>
         </article>

@@ -143,11 +143,16 @@
   background: #fafafa;
 }
 
+.card h3,
 .card h4 {
   font-size: 1.15rem;
   font-weight: 600;
   margin-bottom: 0.75rem;
   color: #111111;
+}
+
+.accentText {
+  color: var(--accent-text, #8A6500);
 }
 
 .card p {

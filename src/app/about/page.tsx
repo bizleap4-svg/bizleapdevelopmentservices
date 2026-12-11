@@ -5,25 +5,24 @@ import Footer from '@/components/layout/Footer';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import {
   SITE_URL,
-  SITE_NAME,
-  BRAND_NAME,
   LEGAL_NAME,
   ADDRESS,
   SOCIAL_LINKS,
+  VERIFIED_CONTRIBUTORS,
 } from '@/config/site';
 import styles from '../services/service-page.module.css';
 
 export const metadata: Metadata = {
   title: 'About BizDevelopment | Website & App Engineering by Bizleap',
   description:
-    'Learn about BizDevelopment (presented as Bizleap Development), the website and app development division of BizLeap India Pvt. Ltd. based in Nagpur. Scalable engineering for growth.',
+    'Learn about BizDevelopment (presented as Bizleap Development), the website, software, and app development division of BizLeap India Pvt. Ltd. in Nagpur.',
   alternates: {
     canonical: '/about',
   },
   openGraph: {
     title: 'About BizDevelopment | Website & App Engineering by Bizleap',
     description:
-      'Learn about BizDevelopment (presented as Bizleap Development), the website and app development division of BizLeap India Pvt. Ltd. based in Nagpur. Scalable engineering for growth.',
+      'Learn about BizDevelopment (presented as Bizleap Development), the website, software, and app development division of BizLeap India Pvt. Ltd. in Nagpur.',
     url: `${SITE_URL}/about`,
     type: 'website',
     siteName: 'BizDevelopment',
@@ -32,7 +31,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'About BizDevelopment | Website & App Engineering by Bizleap',
     description:
-      'Learn about BizDevelopment (presented as Bizleap Development), the website and app development division of BizLeap India Pvt. Ltd. based in Nagpur. Scalable engineering for growth.',
+      'Learn about BizDevelopment (presented as Bizleap Development), the website, software, and app development division of BizLeap India Pvt. Ltd. in Nagpur.',
   },
 };
 
@@ -43,6 +42,9 @@ export default function AboutPage() {
     '@id': `${SITE_URL}/about#webpage`,
     name: 'About BizDevelopment',
     url: `${SITE_URL}/about`,
+    isPartOf: {
+      '@id': `${SITE_URL}/#website`,
+    },
     mainEntity: {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
@@ -52,8 +54,16 @@ export default function AboutPage() {
       url: `${SITE_URL}/`,
       parentOrganization: {
         '@type': 'Organization',
+        '@id': SOCIAL_LINKS.parentOrgId,
         name: LEGAL_NAME,
         url: SOCIAL_LINKS.marketingPartner,
+      },
+      employee: {
+        '@type': 'Person',
+        '@id': VERIFIED_CONTRIBUTORS.praveer.id,
+        name: VERIFIED_CONTRIBUTORS.praveer.name,
+        url: VERIFIED_CONTRIBUTORS.praveer.url,
+        jobTitle: VERIFIED_CONTRIBUTORS.praveer.jobTitle,
       },
       address: {
         '@type': 'PostalAddress',
@@ -74,76 +84,74 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
       />
       <main className={styles.contentWrapper}>
-        <Breadcrumbs
-          items={[{ name: 'About Us', url: '/about' }]}
-        />
+        <Breadcrumbs items={[{ name: 'About Us', url: '/about' }]} />
 
         <header className={styles.hero}>
           <span className={styles.badge}>Our Studio • Nagpur, Maharashtra</span>
           <h1 className={styles.title}>About BizDevelopment</h1>
           <p className={styles.lead}>
-            BizDevelopment (presented as Bizleap Development Services) is the specialized web and mobile application development division of <strong>{LEGAL_NAME}</strong>, headquartered in Nagpur. We engineer high-performance web applications, custom digital architectures, and scalable e-commerce systems for brands that demand measurable business growth.
+            BizDevelopment (operating as Bizleap Development) is the specialized website, custom software, and mobile application development division affiliated with <strong>{LEGAL_NAME}</strong>, headquartered on Wardha Road in Nagpur. We build scalable digital infrastructure for businesses across Nagpur, Vidarbha, Maharashtra, and India.
           </p>
         </header>
 
         <article className={styles.bodyContent}>
           <h2>Engineering Excellence Rooted in Central India</h2>
           <p>
-            Founded in Nagpur, Maharashtra, Bizleap Development was established to bridge a critical divide in software development: the gap between visual aesthetics and deep engineering performance. All too often, businesses are forced to choose between creative design agencies that cannot build scalable software, or legacy IT consultancies whose products feel clunky, outdated, and uninspiring to users.
+            Headquartered in Nagpur, Maharashtra, Bizleap Development bridges the gap between modern UI/UX design systems and reliable full-stack software engineering. Instead of assembling bloated generic templates, our engineering team builds custom web platforms, database-backed commerce systems, and mobile applications on Next.js, React, TypeScript, Express, Prisma, Drizzle, and PostgreSQL.
           </p>
           <p>
-            We operate at the exact intersection of both disciplines. Our team of software developers, product strategists, and interface designers builds modern digital experiences using production-proven frameworks like Next.js, React, Node.js, and React Native. Every project we ship is optimized for Core Web Vitals, enterprise security, and seamless mobile responsiveness.
+            Every public platform we engineer is built with server-rendered or cleanly structured routes, strong technical SEO hygiene, security middleware, and responsive performance across mobile and desktop devices.
           </p>
 
           <div className={styles.gridCards}>
             <div className={styles.card}>
-              <h4>Headquarters</h4>
+              <h3>Nagpur Headquarters</h3>
               <p>{ADDRESS.streetAddress}, {ADDRESS.addressLocality}, {ADDRESS.addressRegion} {ADDRESS.postalCode}, India.</p>
             </div>
             <div className={styles.card}>
-              <h4>Core Focus</h4>
-              <p>Full-stack web applications, custom Next.js engineering, iOS & Android mobile apps, and enterprise e-commerce platforms.</p>
+              <h3>Engineering Disciplines</h3>
+              <p>Custom websites, Next.js applications, full-stack software &amp; APIs, iOS &amp; Android mobile apps, UI/UX systems, and e-commerce platforms.</p>
             </div>
             <div className={styles.card}>
-              <h4>Partner Network</h4>
-              <p>Affiliated with BizLeap India Pvt. Ltd. with partnerships serving clients in Nagpur, Pune, Mumbai, and internationally.</p>
+              <h3>Regional &amp; National Reach</h3>
+              <p>Serving local businesses in Nagpur and across Vidarbha (Wardha, Amravati, Chandrapur, Akola), Maharashtra (Pune, Mumbai), and remote clients pan-India.</p>
             </div>
           </div>
 
-          <h2>Distinct Separation: Development vs Digital Marketing</h2>
+          <h2>Three-Domain Ecosystem: Clear Division of Capabilities</h2>
           <p>
-            To maintain uncompromising quality, BizLeap operates with dedicated, focused divisions:
+            To keep search intent and client responsibilities clear, engineering, marketing, and individual consulting operate across three dedicated web properties:
           </p>
           <ul>
             <li>
-              <strong>BizDevelopment / Bizleap Development Services (this website, <a href={SITE_URL}>{SITE_URL}</a>):</strong> Dedicated entirely to technical software engineering, website development, React & Next.js architectures, mobile application engineering, and custom UI/UX design systems.
+              <strong>Software &amp; Web Engineering (<a href={SITE_URL}>{SITE_URL}</a>):</strong> BizDevelopment focuses strictly on custom website development, bespoke web/mobile software engineering, e-commerce storefronts, and UI/UX design systems.
             </li>
             <li>
-              <strong>Bizleap Digital Marketing Partner (<a href={SOCIAL_LINKS.marketingPartner} target="_blank" rel="noopener noreferrer">bizleap.in</a>):</strong> Our affiliated full-service digital marketing division specializing in search engine optimization (SEO), Meta advertising, Google Ads management, social media strategy, and ROI-driven performance marketing campaigns.
+              <strong>Digital Marketing &amp; Growth (<a href={SOCIAL_LINKS.marketingPartner} target="_blank" rel="noopener noreferrer">bizleap.in</a>):</strong> Affiliated division handling SEO campaigns, Meta Ads, Google Ads management, social media strategy, branding, and performance media.
+            </li>
+            <li>
+              <strong>Technical Consulting &amp; Performance Contributors:</strong> Includes individual practitioners such as{' '}
+              <a
+                href={VERIFIED_CONTRIBUTORS.praveer.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ fontWeight: 600, textDecoration: 'underline', color: '#111' }}
+              >
+                {VERIFIED_CONTRIBUTORS.praveer.name} (Web Developer &amp; Performance Marketer)
+              </a>
+              , contributing across client web builds (including MIRAYA, SUKO, and Chemora) and paid acquisition workflows.
             </li>
           </ul>
-          <p>
-            If your business requires comprehensive marketing campaigns or paid lead generation, visit our digital marketing partner at{' '}
-            <a 
-              href={SOCIAL_LINKS.marketingPartner} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              style={{ fontWeight: 600, textDecoration: 'underline', color: '#111' }}
-            >
-              https://www.bizleap.in ↗
-            </a>.
-          </p>
-
 
           <h2>Our Core Engineering Principles</h2>
           <p>
-            We adhere to four non-negotiable principles across all client engagements:
+            We adhere to four practical commitments across all software deliveries:
           </p>
           <ul>
-            <li><strong>1. Speed is a Feature:</strong> Slow websites lose users and revenue. We target sub-second initial server responses and near-perfect Google PageSpeed scores on mobile devices.</li>
-            <li><strong>2. Code Sustainability:</strong> We write clean, typed TypeScript and modular components with comprehensive documentation, ensuring our applications are easy to maintain and scale.</li>
-            <li><strong>3. Transparent Communication:</strong> We eliminate agency jargon. Clients receive direct access to engineers, milestone demos, and straightforward project tracking.</li>
-            <li><strong>4. Zero Fabrication:</strong> We publish real portfolio builds and authentic case studies, never exaggerating metrics or fabricating client claims.</li>
+            <li><strong>1. Performance First:</strong> Clean Next.js Server Components, optimized typography and media, and sub-second server response targets.</li>
+            <li><strong>2. Code Maintainability:</strong> Typed TypeScript modules, normalized relational schemas (PostgreSQL with Prisma or Drizzle ORM), and documented REST APIs.</li>
+            <li><strong>3. Direct Collaboration:</strong> Direct milestone communication with engineers from our Nagpur office or over structured remote sprints.</li>
+            <li><strong>4. Factual Documentation:</strong> We publish verifiable technical architectures and case studies without fabricated conversion statistics or inflated claims.</li>
           </ul>
 
           <div className={styles.ctaRow} style={{ marginTop: '3rem' }}>
@@ -152,6 +160,9 @@ export default function AboutPage() {
             </Link>
             <Link href="/work" className={styles.secondaryCta}>
               Explore Our Portfolio
+            </Link>
+            <Link href="/industries" className={styles.secondaryCta}>
+              Industries Served
             </Link>
           </div>
         </article>

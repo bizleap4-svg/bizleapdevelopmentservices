@@ -1,0 +1,37 @@
+# BizDevelopment by Bizleap (bizdevelopment.in)
+
+> Engineering division focused on custom websites, Next.js web applications, custom software & SaaS systems, mobile apps, UI/UX design, and e-commerce development in Nagpur, Vidarbha, Maharashtra, and India.
+
+## Organization & Ecosystem
+- Brand Name: BizDevelopment (also operating as Bizleap Development)
+- Legal Entity Referenced: BizLeap India Pvt. Ltd.
+- Headquarters: 2, Wardha Rd, Near Sai Mandir, Sawarkar Nagar, Gajanan Nagar, Nagpur, Maharashtra 440015, India
+- Contact Email: bizleapinc@gmail.com
+- Phone: +91 70970 95152 / +91 93071 98119
+- WhatsApp: https://wa.me/918128121004
+- Affiliated Digital Marketing Partner: https://www.bizleap.in (SEO, Meta Ads, Google Ads, Branding)
+- Technical Contributor Profile (Praveer Tarudkar): https://praveertarudkar.in
+
+## Core Pages & Services
+- Home: https://www.bizdevelopment.in/
+- Services Hub: https://www.bizdevelopment.in/services
+- Website Development Company in Nagpur: https://www.bizdevelopment.in/services/website-development-nagpur
+- Custom Software & SaaS Development in Nagpur: https://www.bizdevelopment.in/services/software-development-nagpur
+- E-Commerce Website Development in Nagpur: https://www.bizdevelopment.in/services/ecommerce-website-development-nagpur
+- Mobile App Development Company in Nagpur: https://www.bizdevelopment.in/services/mobile-app-development-nagpur
+- UI/UX Design Company in Nagpur: https://www.bizdevelopment.in/services/ui-ux-design-nagpur
+- Next.js Development Company: https://www.bizdevelopment.in/services/nextjs-development
+- Industries Served: https://www.bizdevelopment.in/industries
+- Project Cost Calculator: https://www.bizdevelopment.in/tools/website-cost-calculator
+- Portfolio & Case Studies: https://www.bizdevelopment.in/work
+- About: https://www.bizdevelopment.in/about
+- Contact: https://www.bizdevelopment.in/contact
+
+## Verified Technical Case Studies (From Code Repositories)
+- MIRAYA by Garima (Fashion E-Commerce, Next.js + Express + Prisma + PostgreSQL + Razorpay): https://www.bizdevelopment.in/work/miraya
+- SUKO Indian Corporate Wear (Corporate Apparel E-Commerce, React + Express + Prisma + PostgreSQL + Razorpay): https://www.bizdevelopment.in/work/suko
+- ASMA Training Institute (Education Platform, React + Vite + Tailwind + React Router): https://www.bizdevelopment.in/work/asma
+- Form 6 / NutriHue (Superfood & Dietary Nutrition, React + Vite + Tailwind + Supabase): https://www.bizdevelopment.in/work/form-6
+- Genekon Pharmacy & Wholesale (Online Pharmacy & B2B E-Commerce, Next.js + Express + Drizzle + PostgreSQL + Razorpay): https://www.bizdevelopment.in/work/genekon
+- Chemora Life Science (Chemical Corporate Catalog & Interactive World Map, Next.js + TypeScript + Tailwind + Zustand): https://www.bizdevelopment.in/work/chemora
+- Art Interiorz Studio (Interior Portfolio & Cost Calculator, React + Vite + Wouter + Express + MongoDB + Twilio): https://www.bizdevelopment.in/work/art-interiorz

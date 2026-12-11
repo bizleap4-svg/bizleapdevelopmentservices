@@ -71,7 +71,7 @@
 }
 
 .column a:hover {
-  color: var(--accent-yellow);
+  color: var(--accent-text, #8A6500);
 }
 
 .bottom {
@@ -132,7 +132,7 @@
 }
 
 .creditBrand {
-  color: var(--accent-yellow);
+  color: var(--accent-text, #8A6500);
   font-weight: 700;
 }
 

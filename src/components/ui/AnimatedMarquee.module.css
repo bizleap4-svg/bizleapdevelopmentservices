@@ -43,8 +43,22 @@
   display: flex;
   align-items: center;
   gap: 4rem;
-  padding-right: 4rem;
+  width: max-content;
   will-change: transform;
+  animation: marqueeScroll 24s linear infinite;
+}
+
+.marqueeContainer:hover .marqueeContent {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .item {

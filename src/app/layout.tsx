@@ -1,9 +1,33 @@
 import type { Metadata, Viewport } from 'next';
+import { Plus_Jakarta_Sans, Poppins, Playfair_Display } from 'next/font/google';
 import './globals.css';
 import SmoothScroll from '@/components/layout/SmoothScroll';
 import DynamicTitle from '@/components/ui/DynamicTitle';
 import GlobalSchema from '@/components/seo/GlobalSchema';
+import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 import { SITE_URL, BRAND_NAME, WEBSITE_NAME } from '@/config/site';
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['200', '300', '400', '500', '600', '700', '800'],
+  variable: '--font-jakarta',
+  display: 'swap',
+});
+
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-poppins-next',
+  display: 'swap',
+});
+
+const playfairDisplay = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-playfair',
+  display: 'swap',
+});
 
 export const viewport: Viewport = {
   themeColor: '#ffffff',
@@ -73,6 +97,9 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } }
+    : {}),
 };
 
 export default function RootLayout({
@@ -81,11 +108,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-IN">
+    <html
+      lang="en-IN"
+      className={`${plusJakartaSans.variable} ${poppins.variable} ${playfairDisplay.variable}`}
+    >
       <head>
         <GlobalSchema />
       </head>
       <body suppressHydrationWarning>
+        <GoogleAnalytics />
         <DynamicTitle />
         <SmoothScroll>
           {children}

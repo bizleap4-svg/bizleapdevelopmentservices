@@ -1,22 +1,35 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 export default function DynamicTitle() {
-  const [originalTitle, setOriginalTitle] = useState('');
-  const scrollInterval = useRef<NodeJS.Timeout | null>(null);
+  const originalTitleRef = useRef<string>('');
+  const workerRef = useRef<Worker | null>(null);
+  const workerUrlRef = useRef<string | null>(null);
 
   useEffect(() => {
-    // Save the original title when the component mounts
-    setOriginalTitle(document.title);
+    originalTitleRef.current = document.title;
+
+    const cleanupWorker = () => {
+      if (workerRef.current) {
+        workerRef.current.postMessage('stop');
+        workerRef.current.terminate();
+        workerRef.current = null;
+      }
+      if (workerUrlRef.current) {
+        URL.revokeObjectURL(workerUrlRef.current);
+        workerUrlRef.current = null;
+      }
+    };
 
     const handleVisibilityChange = () => {
-      const links = document.querySelectorAll("link[rel~='icon']");
-      const transparentFavicon = 'data:image/x-icon;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+      const links = document.querySelectorAll<HTMLLinkElement>("link[rel~='icon']");
+      const transparentFavicon =
+        'data:image/x-icon;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
 
       if (document.hidden) {
-        // Change favicons to transparent
-        links.forEach((link: any) => {
+        originalTitleRef.current = document.title;
+        links.forEach((link) => {
           if (!link.dataset.originalHref) {
             link.dataset.originalHref = link.href;
           }
@@ -25,40 +38,38 @@ export default function DynamicTitle() {
 
         let scrollText = '🥺 We are already missing u come back...   ';
         document.title = scrollText;
-        
-        // Use a Web Worker to bypass browser background tab throttling
-        const blob = new Blob([
-          `let interval;
-           self.addEventListener('message', (e) => {
-             if (e.data === 'start') {
-               interval = setInterval(() => self.postMessage('tick'), 200);
-             } else if (e.data === 'stop') {
-               clearInterval(interval);
-             }
-           });`
-        ], { type: 'application/javascript' });
-        
+
+        const blob = new Blob(
+          [
+            `let interval;
+             self.addEventListener('message', (e) => {
+               if (e.data === 'start') {
+                 interval = setInterval(() => self.postMessage('tick'), 200);
+               } else if (e.data === 'stop') {
+                 clearInterval(interval);
+               }
+             });`,
+          ],
+          { type: 'application/javascript' }
+        );
+
         const workerUrl = URL.createObjectURL(blob);
         const worker = new Worker(workerUrl);
-        scrollInterval.current = worker as any;
-        
+        workerUrlRef.current = workerUrl;
+        workerRef.current = worker;
+
         worker.onmessage = () => {
           const chars = Array.from(scrollText);
           scrollText = chars.slice(1).join('') + chars[0];
           document.title = scrollText;
         };
         worker.postMessage('start');
-
       } else {
-        if (scrollInterval.current) {
-          (scrollInterval.current as any).postMessage('stop');
-          (scrollInterval.current as any).terminate();
-          scrollInterval.current = null;
-        }
-        document.title = originalTitle || 'BizDevelopment | Website & App Development in Nagpur';
+        cleanupWorker();
+        document.title =
+          originalTitleRef.current || 'BizDevelopment | Website & App Development in Nagpur';
 
-        // Restore favicons
-        links.forEach((link: any) => {
+        links.forEach((link) => {
           if (link.dataset.originalHref) {
             link.href = link.dataset.originalHref;
           }
@@ -70,11 +81,9 @@ export default function DynamicTitle() {
 
     return () => {
       document.removeEventListener('visibilitychange', handleVisibilityChange);
-      if (scrollInterval.current) {
-        clearInterval(scrollInterval.current);
-      }
+      cleanupWorker();
     };
-  }, [originalTitle]);
+  }, []);
 
   return null;
 }

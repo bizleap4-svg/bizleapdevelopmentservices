@@ -6,7 +6,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import { PORTFOLIO_PROJECTS, PortfolioProject } from '@/data/portfolio';
-import { SITE_URL, SITE_NAME, BRAND_NAME } from '@/config/site';
+import { SITE_URL, SITE_NAME, BRAND_NAME, VERIFIED_CONTRIBUTORS } from '@/config/site';
 import { ArrowLeft, Layers, Building2, Briefcase, ExternalLink, ArrowRight } from 'lucide-react';
 import serviceStyles from '../../services/service-page.module.css';
 
@@ -53,7 +53,7 @@ export function getCaseStudyTitle(project: PortfolioProject): string {
     case 'miles-along-smiles':
       return 'Miles Along Smiles | Web App for Clinics | BizDevelopment';
     case 'form-6':
-      return 'Form 6 | Web Platform for Pharma Solutions | BizDevelopment';
+      return 'Form 6 | Superfood Nutrition Platform | BizDevelopment';
     case 'genekon':
       return 'Genekon | Pharmacy and Wholesale Commerce | BizDevelopment';
     default: {
@@ -98,7 +98,7 @@ export function getCaseStudyDescription(project: PortfolioProject): string {
     case 'miles-along-smiles':
       return 'Case study for Miles Along Smiles (Healthcare and Dental Care). Interactive clinic web application with automated booking workflows by BizDevelopment.';
     case 'form-6':
-      return 'Case study for Form 6 (Pharmaceutical Documentation and Compliance). Corporate web platform highlighting B2B partner solutions by BizDevelopment.';
+      return 'Case study for Form 6 (Superfood and Dietary Nutrition). Web platform featuring product bundles, wellness guides, and subscription orders by BizDevelopment.';
     case 'genekon':
       return 'Case study for Genekon (Online Pharmacy and Wholesale E-Commerce). Web platform with prescription upload, catalog, and Razorpay checkout by BizDevelopment.';
     default:
@@ -157,6 +157,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
     notFound();
   }
 
+  const isPraveerVerifiedProject = ['miraya', 'suko', 'chemora'].includes(project.slug);
+
   const creativeWorkSchema = {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
@@ -164,6 +166,8 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
     name: `${project.name} - ${project.industry}`,
     headline: `${project.name} Case Study`,
     description: project.solution || project.desc,
+    inLanguage: 'en-IN',
+    keywords: (project.techStack && project.techStack.length > 0 ? project.techStack : project.stack).join(', '),
     image: `${SITE_URL}${project.img}`,
     dateModified: project.lastMod,
     creator: {
@@ -172,6 +176,16 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       name: SITE_NAME,
       url: `${SITE_URL}/`,
     },
+    ...(isPraveerVerifiedProject
+      ? {
+          contributor: {
+            '@type': 'Person',
+            '@id': VERIFIED_CONTRIBUTORS.praveer.id,
+            name: VERIFIED_CONTRIBUTORS.praveer.name,
+            url: VERIFIED_CONTRIBUTORS.praveer.url,
+          },
+        }
+      : {}),
     publisher: {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
@@ -393,8 +407,11 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             <Link href="/contact" className={serviceStyles.primaryCta}>
               Start Your Custom Build
             </Link>
-            <Link href="/work" className={serviceStyles.secondaryCta}>
-              Explore More Case Studies
+            <Link href="/tools/website-cost-calculator" className={serviceStyles.secondaryCta}>
+              Estimate Similar Build Cost
+            </Link>
+            <Link href="/industries" className={serviceStyles.secondaryCta}>
+              Industries Served
             </Link>
           </div>
         </article>

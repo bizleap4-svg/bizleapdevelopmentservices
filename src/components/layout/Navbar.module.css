@@ -60,7 +60,7 @@
   }
 
   .links a:hover {
-    color: var(--accent-yellow);
+    color: var(--accent-text, #8A6500);
   }
 
   .links a:hover::after {
@@ -114,8 +114,8 @@
   gap: 0.5rem;
   padding: 0.8rem 1.75rem;
   border-radius: 100px;
-  background-color: #e5b82e; 
-  color: #ffffff;
+  background-color: #e5b82e;
+  color: #111111;
   font-family: var(--font-button, 'Poppins', sans-serif);
   font-weight: 600;
   font-size: 0.875rem;
@@ -191,7 +191,7 @@
   padding: 0.9rem 1.5rem !important;
   border-radius: 10px;
   background-color: #e5b82e !important;
-  color: #ffffff !important;
+  color: #111111 !important;
   font-family: var(--font-button, 'Poppins', sans-serif) !important;
   font-weight: 600 !important;
   font-size: 1rem !important;

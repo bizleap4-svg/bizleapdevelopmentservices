@@ -1,5 +1,7 @@
 import fs from 'fs';
 import path from 'path';
+import http from 'http';
+import https from 'https';
 
 const SITEMAP_PATH = path.resolve(process.cwd(), 'public/sitemap.xml');
 const ROBOTS_PATH = path.resolve(process.cwd(), 'public/robots.txt');
@@ -14,6 +16,45 @@ function decodeHtml(str) {
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
     .replace(/&#x27;/g, "'");
+}
+
+function requestRaw(urlStr, headers = {}) {
+  return new Promise((resolve, reject) => {
+    const parsed = new URL(urlStr);
+    const mod = parsed.protocol === 'https:' ? https : http;
+    const req = mod.request(
+      {
+        hostname: parsed.hostname,
+        port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
+        path: parsed.pathname + parsed.search,
+        method: 'GET',
+        headers,
+      },
+      (res) => {
+        let body = '';
+        res.on('data', (chunk) => {
+          body += chunk;
+        });
+        res.on('end', () => {
+          resolve({ status: res.statusCode, headers: res.headers, body });
+        });
+      }
+    );
+    req.on('error', reject);
+    req.end();
+  });
+}
+
+function checkHeadingOrder(html) {
+  const headings = [...html.matchAll(/<(h[1-6])[^>]*>([\s\S]*?)<\/\1>/gi)].map((m) =>
+    Number(m[1][1])
+  );
+  for (let i = 1; i < headings.length; i++) {
+    if (headings[i] > headings[i - 1] + 1) {
+      return `H${headings[i - 1]}->H${headings[i]}`;
+    }
+  }
+  return null;
 }
 
 async function verifyAll() {
@@ -41,6 +82,7 @@ async function verifyAll() {
   const results = [];
   const titles = new Map();
   const descriptions = new Map();
+  const internalTargets = new Set();
 
   for (const fullUrl of urls) {
     const pathname = fullUrl.replace(PRODUCTION_ORIGIN, '') || '/';
@@ -49,7 +91,7 @@ async function verifyAll() {
     try {
       const res = await fetch(localUrl, {
         headers: {
-          'host': 'www.bizdevelopment.in',
+          host: 'www.bizdevelopment.in',
           'x-forwarded-proto': 'https',
         },
         redirect: 'manual',
@@ -58,30 +100,46 @@ async function verifyAll() {
       const status = res.status;
       const html = await res.text();
 
-      // Check canonical
-      const canonicalMatch = html.match(/<link[^>]*rel=["']canonical["'][^>]*href=["']([^"']*)["']/i) ||
-                             html.match(/<link[^>]*href=["']([^"']*)["'][^>]*rel=["']canonical["']/i);
+      const canonicalMatch =
+        html.match(/<link[^>]*rel=["']canonical["'][^>]*href=["']([^"']*)["']/i) ||
+        html.match(/<link[^>]*href=["']([^"']*)["'][^>]*rel=["']canonical["']/i);
       const canonical = canonicalMatch ? canonicalMatch[1] : null;
       const canonicalMatches = canonical === fullUrl;
 
-      // Check noindex
       const robotsMetaMatch = html.match(/<meta[^>]*name=["']robots["'][^>]*content=["']([^"']*)["']/i);
       const robotsMeta = robotsMetaMatch ? robotsMetaMatch[1].toLowerCase() : '';
       const hasNoindex = robotsMeta.includes('noindex');
 
-      // Check Title
       const titleMatch = html.match(/<title[^>]*>([^<]*)<\/title>/i);
       const title = decodeHtml(titleMatch ? titleMatch[1].trim() : '');
 
-      // Check Description
       const descMatch = html.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']*)["']/i);
       const description = decodeHtml(descMatch ? descMatch[1].trim() : '');
 
-      // Check H1 count
       const h1Matches = html.match(/<h1[\s>]/gi) || [];
       const h1Count = h1Matches.length;
 
-      // Duplicate tracking
+      const headingSkip = checkHeadingOrder(html);
+      const opacityZeroCount = (html.match(/opacity:\s*0(?![.\d])/gi) || []).length;
+
+      const jsonLdMatches = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+      let jsonLdValid = jsonLdMatches.length > 0;
+      for (const jm of jsonLdMatches) {
+        try {
+          JSON.parse(jm[1]);
+        } catch {
+          jsonLdValid = false;
+        }
+      }
+
+      // Collect internal links
+      const hrefMatches = [...html.matchAll(/href=["'](\/[^"'#?]*)/gi)];
+      for (const hm of hrefMatches) {
+        if (!hm[1].startsWith('/_next') && !hm[1].startsWith('/images') && !hm[1].startsWith('/logos')) {
+          internalTargets.add(hm[1] || '/');
+        }
+      }
+
       if (titles.has(title)) {
         titles.get(title).push(fullUrl);
       } else {
@@ -104,6 +162,9 @@ async function verifyAll() {
         title,
         description,
         h1Count,
+        headingSkip,
+        opacityZeroCount,
+        jsonLdValid,
       });
     } catch (err) {
       results.push({
@@ -116,88 +177,105 @@ async function verifyAll() {
         title: '',
         description: '',
         h1Count: 0,
+        headingSkip: 'ERROR',
+        opacityZeroCount: -1,
+        jsonLdValid: false,
       });
     }
   }
 
-  // 3. Check Redirects
-  console.log('🔄 Checking 301 Redirect Rules (bare domain, http, trailing slash)...');
-  
-  // Bare domain redirect
-  const bareRes = await fetch(`${BASE_ORIGIN}/services/website-development-nagpur`, {
-    headers: { 'host': 'bizdevelopment.in' },
-    redirect: 'manual',
+  // 3. Check Redirects (via Node http.request so custom Host headers are not stripped by Fetch API)
+  console.log('🔄 Checking 301/308 Redirect Rules (bare domain, http, trailing slash)...');
+
+  const bareRes = await requestRaw(`${BASE_ORIGIN}/services/website-development-nagpur`, {
+    Host: 'bizdevelopment.in',
   });
-  const bareRedirectLocation = bareRes.headers.get('location');
-  const bareOk = bareRes.status === 301 || bareRes.status === 308;
+  const bareRedirectLocation = bareRes.headers.location;
+  const bareOk = (bareRes.status === 301 || bareRes.status === 308) && bareRedirectLocation?.startsWith('https://www.bizdevelopment.in/');
   console.log(`  - Bare domain (bizdevelopment.in) -> ${bareRes.status} Location: ${bareRedirectLocation} [${bareOk ? '✅ PASS' : '❌ FAIL'}]`);
 
-  // HTTP to HTTPS redirect
-  const httpRes = await fetch(`${BASE_ORIGIN}/about`, {
-    headers: {
-      'host': 'www.bizdevelopment.in',
-      'x-forwarded-proto': 'http',
-    },
-    redirect: 'manual',
+  const httpRes = await requestRaw(`${BASE_ORIGIN}/about`, {
+    Host: 'www.bizdevelopment.in',
+    'X-Forwarded-Proto': 'http',
   });
-  const httpRedirectLocation = httpRes.headers.get('location');
-  const httpOk = (httpRes.status === 301 || httpRes.status === 308) && httpRedirectLocation?.startsWith('https://');
+  const httpRedirectLocation = httpRes.headers.get ? httpRes.headers.get('location') : httpRes.headers.location;
+  const httpOk = (httpRes.status === 301 || httpRes.status === 308) && httpRedirectLocation?.startsWith('https://www.bizdevelopment.in/');
   console.log(`  - HTTP request -> ${httpRes.status} Location: ${httpRedirectLocation} [${httpOk ? '✅ PASS' : '❌ FAIL'}]`);
 
-  // Trailing slash redirect
-  const slashRes = await fetch(`${BASE_ORIGIN}/services/`, {
-    headers: {
-      'host': 'www.bizdevelopment.in',
-      'x-forwarded-proto': 'https',
-    },
-    redirect: 'manual',
+  const slashRes = await requestRaw(`${BASE_ORIGIN}/services/`, {
+    Host: 'www.bizdevelopment.in',
+    'X-Forwarded-Proto': 'https',
   });
-  const slashRedirectLocation = slashRes.headers.get('location');
+  const slashRedirectLocation = slashRes.headers.location;
   const slashOk = (slashRes.status === 301 || slashRes.status === 308) && !slashRedirectLocation?.endsWith('/');
   console.log(`  - Trailing slash (/services/) -> ${slashRes.status} Location: ${slashRedirectLocation} [${slashOk ? '✅ PASS' : '❌ FAIL'}]\n`);
 
-  // 4. Output Summary Table
-  console.log('📊 SITEMAP URL AUDIT RESULTS:');
-  console.log('------------------------------------------------------------------------------------------------------------------------------------------');
-  console.log(
-    'URL Path'.padEnd(48) +
-    'Status'.padEnd(10) +
-    'Canonical'.padEnd(14) +
-    'NoIndex'.padEnd(10) +
-    'H1s'.padEnd(6) +
-    'Title (truncated)'.padEnd(45)
-  );
-  console.log('------------------------------------------------------------------------------------------------------------------------------------------');
+  // 4. Verify no broken internal route targets
+  let brokenInternalLinks = 0;
+  for (const target of internalTargets) {
+    if (target === '/icon.png' || target === '/favicon.ico' || target === '/manifest.webmanifest') continue;
+    const r = await fetch(`${BASE_ORIGIN}${target}`, {
+      headers: { host: 'www.bizdevelopment.in', 'x-forwarded-proto': 'https' },
+      redirect: 'manual',
+    });
+    if (r.status >= 400) {
+      brokenInternalLinks++;
+      console.error(`❌ Broken internal link detected: ${target} -> HTTP ${r.status}`);
+    }
+  }
+  console.log(`🔗 Checked ${internalTargets.size} unique internal targets: ${brokenInternalLinks === 0 ? '✅ 0 BROKEN LINKS' : `❌ ${brokenInternalLinks} BROKEN`}\n`);
 
-  let allPassed = true;
+  // 5. Output Summary Table
+  console.log('📊 SITEMAP URL AUDIT RESULTS:');
+  console.log('------------------------------------------------------------------------------------------------------------------------------------------------------------');
+  console.log(
+    'URL Path'.padEnd(46) +
+    'Status'.padEnd(8) +
+    'Canonical'.padEnd(12) +
+    'NoIndex'.padEnd(10) +
+    'H1s'.padEnd(5) +
+    'Schema'.padEnd(8) +
+    'Op0'.padEnd(5) +
+    'H-Order'.padEnd(10) +
+    'Title (truncated)'.padEnd(40)
+  );
+  console.log('------------------------------------------------------------------------------------------------------------------------------------------------------------');
+
+  let allPassed = hasCorrectSitemap && hasAllowAll && bareOk && httpOk && slashOk && brokenInternalLinks === 0;
 
   for (const r of results) {
     const statusOk = r.status === 200;
     const canOk = r.canonicalMatches;
     const noIndexOk = !r.hasNoindex;
     const h1Ok = r.h1Count === 1;
+    const schemaOk = r.jsonLdValid;
+    const op0Ok = r.opacityZeroCount === 0;
+    const hOrderOk = !r.headingSkip;
 
-    if (!statusOk || !canOk || !noIndexOk || !h1Ok) {
+    if (!statusOk || !canOk || !noIndexOk || !h1Ok || !schemaOk || !op0Ok || !hOrderOk) {
       allPassed = false;
     }
 
     console.log(
-      r.path.padEnd(48) +
-      String(r.status).padEnd(10) +
-      (canOk ? '✅ MATCH' : '❌ MISMATCH').padEnd(14) +
-      (noIndexOk ? '✅ NONE' : '❌ NOINDEX').padEnd(10) +
-      (h1Ok ? '1' : `❌ ${r.h1Count}`).padEnd(6) +
-      r.title.slice(0, 42).padEnd(45)
+      r.path.padEnd(46) +
+      String(r.status).padEnd(8) +
+      (canOk ? '✅ MATCH' : '❌ FAIL').padEnd(12) +
+      (noIndexOk ? '✅ NONE' : '❌ NOIND').padEnd(10) +
+      (h1Ok ? '1' : `❌ ${r.h1Count}`).padEnd(5) +
+      (schemaOk ? '✅ OK' : '❌ BAD').padEnd(8) +
+      String(r.opacityZeroCount).padEnd(5) +
+      (hOrderOk ? '✅ OK' : `⚠️ ${r.headingSkip}`).padEnd(10) +
+      r.title.slice(0, 38).padEnd(40)
     );
   }
 
-  console.log('------------------------------------------------------------------------------------------------------------------------------------------\n');
+  console.log('------------------------------------------------------------------------------------------------------------------------------------------------------------\n');
 
-  // Check title & description uniqueness
   let duplicateTitles = 0;
   for (const [title, urlList] of titles.entries()) {
     if (urlList.length > 1) {
       duplicateTitles++;
+      allPassed = false;
       console.warn(`⚠️ Duplicate title found for ${urlList.length} URLs: "${title}"`);
       for (const u of urlList) console.warn(`   - ${u}`);
     }
@@ -207,6 +285,7 @@ async function verifyAll() {
   for (const [desc, urlList] of descriptions.entries()) {
     if (urlList.length > 1) {
       duplicateDescriptions++;
+      allPassed = false;
       console.warn(`⚠️ Duplicate description found for ${urlList.length} URLs: "${desc}"`);
       for (const u of urlList) console.warn(`   - ${u}`);
     }
@@ -216,7 +295,7 @@ async function verifyAll() {
     console.log('✅ All titles and meta descriptions are 100% UNIQUE across all sitemap pages.\n');
   }
 
-  // 5. Case Study Title & Meta Description Audit (Length & Uniqueness)
+  // 6. Case Study Title & Meta Description Audit
   console.log('📚 Case Study Title & Meta Description Audit:');
   const caseStudies = results.filter((r) => r.path.startsWith('/work/'));
   let caseStudiesPassed = true;
@@ -264,7 +343,8 @@ async function verifyAll() {
   if (allPassed && duplicateTitles === 0 && caseStudiesPassed) {
     console.log('\n🎉 ALL SITEMAP VERIFICATION CHECKS PASSED PERFECTLY!');
   } else {
-    console.log('\n⚠️ Some verification checks require attention.');
+    console.error('\n⚠️ Some verification checks require attention.');
+    process.exitCode = 1;
   }
 }
 

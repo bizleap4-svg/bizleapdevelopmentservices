@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import styles from './AnimatedMarquee.module.css';
 
 interface AnimatedMarqueeProps {
@@ -8,28 +7,24 @@ interface AnimatedMarqueeProps {
 }
 
 export default function AnimatedMarquee({ items, title }: AnimatedMarqueeProps) {
-  // Duplicate items to ensure smooth infinite scrolling
-  const duplicatedItems = [...items, ...items, ...items, ...items];
+  const repeatedTrack = [...items, ...items];
 
   return (
     <div className={styles.marqueeContainer}>
       {title && <p className={styles.title}>{title}</p>}
       <div className={styles.marqueeWrapper}>
-        <motion.div
-          className={styles.marqueeContent}
-          animate={{ x: [0, -1035] }}
-          transition={{
-            ease: 'linear',
-            duration: 10,
-            repeat: Infinity,
-          }}
-        >
-          {duplicatedItems.map((item, index) => (
-            <div key={index} className={styles.item}>
+        <div className={styles.marqueeContent}>
+          {repeatedTrack.map((item, index) => (
+            <div key={`a-${index}`} className={styles.item}>
               {item}
             </div>
           ))}
-        </motion.div>
+          {repeatedTrack.map((item, index) => (
+            <div key={`b-${index}`} className={styles.item} aria-hidden="true">
+              {item}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

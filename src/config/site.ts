@@ -12,6 +12,9 @@ export const CONTACT_PHONE = '+91 70970 95152';
 export const CONTACT_PHONE_CLEAN = '+917097095152';
 export const CONTACT_PHONE_ALT = '+91 93071 98119';
 export const CONTACT_PHONE_ALT_CLEAN = '+919307198119';
+export const WHATSAPP_NUMBER = '918128121004';
+export const WHATSAPP_DISPLAY = '+91 812 812 1004';
+export const WHATSAPP_URL = 'https://wa.me/918128121004';
 export const CONTACT_EMAIL = 'bizleapinc@gmail.com';
 
 export const ADDRESS = {
@@ -33,8 +36,24 @@ export const GBP_URL = '';
 
 export const SOCIAL_LINKS = {
   marketingPartner: 'https://www.bizleap.in',
+  parentOrgId: 'https://www.bizleap.in/#organization',
   instagram: 'https://www.instagram.com/bizleap.in/reels/',
   linkedin: 'https://www.linkedin.com/company/bizleapinc',
 };
 
 export const BIZLEAP_CONTACT_URL = 'https://www.bizleap.in/contact';
+
+export const VERIFIED_CONTRIBUTORS = {
+  praveer: {
+    id: 'https://praveertarudkar.in/#person',
+    name: 'Praveer Tarudkar',
+    url: 'https://praveertarudkar.in',
+    jobTitle: 'Web Developer & Performance Marketer',
+    sameAs: [
+      'https://praveertarudkar.in',
+      'https://www.linkedin.com/in/praveer-tarudkar-5806a936b',
+      'https://github.com/praveertarudkar',
+      'https://www.bizleap.in/authors/praveer-tarudkar',
+    ],
+  },
+};

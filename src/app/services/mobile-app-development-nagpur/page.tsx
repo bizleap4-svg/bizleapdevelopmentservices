@@ -6,7 +6,6 @@ import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import FAQSection, { FAQ } from '@/components/ui/FAQSection';
 import ProjectsWeBuilt from '@/components/services/ProjectsWeBuilt';
 import { SITE_URL, SITE_NAME, BRAND_NAME, SOCIAL_LINKS } from '@/config/site';
-import { Smartphone, Code2, Zap, Lock, Bell, BarChart3, Cloud, ShieldCheck } from 'lucide-react';
 import styles from '../service-page.module.css';
 
 export const metadata: Metadata = {
@@ -65,6 +64,7 @@ export default function MobileAppDevelopmentNagpurPage() {
     '@type': 'Service',
     '@id': `${SITE_URL}/services/mobile-app-development-nagpur#service`,
     name: 'Mobile App Development Company in Nagpur',
+    url: `${SITE_URL}/services/mobile-app-development-nagpur`,
     serviceType: 'Mobile Application Development',
     provider: {
       '@type': 'Organization',
@@ -72,10 +72,16 @@ export default function MobileAppDevelopmentNagpurPage() {
       name: SITE_NAME,
       url: `${SITE_URL}/`,
     },
-    areaServed: {
-      '@type': 'City',
-      name: 'Nagpur',
-    },
+    areaServed: [
+      { '@type': 'City', name: 'Nagpur' },
+      { '@type': 'City', name: 'Wardha' },
+      { '@type': 'City', name: 'Amravati' },
+      { '@type': 'City', name: 'Chandrapur' },
+      { '@type': 'City', name: 'Akola' },
+      { '@type': 'AdministrativeArea', name: 'Vidarbha' },
+      { '@type': 'State', name: 'Maharashtra' },
+      { '@type': 'Country', name: 'India' },
+    ],
     description:
       'Cross-platform iOS and Android mobile app development, React Native engineering, Flutter applications, and backend API integration in Nagpur, Maharashtra.',
   };
@@ -102,7 +108,7 @@ export default function MobileAppDevelopmentNagpurPage() {
             Bizleap Development engineers high-performance, intuitive mobile applications for iOS and Android. Built with React Native and Flutter, our mobile platforms combine native responsiveness, seamless offline caching, secure payment processing, and fluid gesture interactions that keep users engaged.
           </p>
           <div className={styles.ctaRow}>
-            <Link href="/contact" className={styles.primaryCta}>
+            <Link href="/contact?service=mobile-app-development" className={styles.primaryCta}>
               Discuss Your Mobile App Idea
             </Link>
             <Link href="/work" className={styles.secondaryCta}>
@@ -126,19 +132,19 @@ export default function MobileAppDevelopmentNagpurPage() {
           </p>
           <div className={styles.gridCards}>
             <div className={styles.card}>
-              <h4>On-Demand Logistics &amp; Transport Fleets</h4>
+              <h3>On-Demand Logistics &amp; Transport Fleets</h3>
               <p>Fleet operators, cab services, and delivery networks requiring real-time geolocation tracking, driver assignment algorithms, and automated fare calculation.</p>
             </div>
             <div className={styles.card}>
-              <h4>Healthcare &amp; Clinical Appointment Apps</h4>
+              <h3>Healthcare &amp; Clinical Appointment Apps</h3>
               <p>Clinics, dental practices, and diagnostic labs needing automated doctor scheduling, secure digital prescription vaults, and instant push reminders.</p>
             </div>
             <div className={styles.card}>
-              <h4>Retail &amp; Mobile-First Commerce</h4>
+              <h3>Retail &amp; Mobile-First Commerce</h3>
               <p>Consumer lifestyle brands and specialty retailers seeking to convert mobile browsers into recurring purchasers via one-tap biometrics and tailored feeds.</p>
             </div>
             <div className={styles.card}>
-              <h4>Enterprise Operations &amp; Field Workforce Tools</h4>
+              <h3>Enterprise Operations &amp; Field Workforce Tools</h3>
               <p>Industrial companies and field service teams requiring offline-capable inspection tools, digital signature capture, and inventory audit apps.</p>
             </div>
           </div>
@@ -171,19 +177,19 @@ export default function MobileAppDevelopmentNagpurPage() {
           </p>
           <div className={styles.gridCards}>
             <div className={styles.card}>
-              <h4>Mobile Frameworks</h4>
+              <h3>Mobile Frameworks</h3>
               <p>React Native and Flutter for near-native 60 FPS UI rendering, smooth animations, and rapid multi-platform deployment.</p>
             </div>
             <div className={styles.card}>
-              <h4>Backend Services</h4>
+              <h3>Backend Services</h3>
               <p>Node.js, Express, and NestJS backends with PostgreSQL or MongoDB databases and Redis caching layers.</p>
             </div>
             <div className={styles.card}>
-              <h4>Cloud &amp; DevOps</h4>
+              <h3>Cloud &amp; DevOps</h3>
               <p>AWS EC2/Lambda, Docker containerization, and automated CI/CD build pipelines using GitHub Actions and Fastlane.</p>
             </div>
             <div className={styles.card}>
-              <h4>Crash &amp; Health Monitoring</h4>
+              <h3>Crash &amp; Health Monitoring</h3>
               <p>Integration of Sentry and Firebase Crashlytics to catch runtime exceptions and monitor device performance in production.</p>
             </div>
           </div>
@@ -202,11 +208,24 @@ export default function MobileAppDevelopmentNagpurPage() {
 
           <ProjectsWeBuilt serviceHref="/services/mobile-app-development-nagpur" />
 
+          <h2>App Scope, Pricing Drivers &amp; Regional Collaboration</h2>
+          <p>
+            Mobile application budgets depend on platform targets (iOS, Android, or unified cross-platform), custom backend API complexity, real-time geolocation or push notification channels, offline synchronization, and payment/hardware integrations. Estimate indicative scopes using our{' '}
+            <Link href="/tools/website-cost-calculator" style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}>
+              Mobile App &amp; Project Cost Calculator
+            </Link>. We partner with teams across Nagpur, Vidarbha (Amravati, Wardha, Chandrapur, Akola), Maharashtra, and pan-India.
+          </p>
+
           <h2>Explore Related Software Engineering Disciplines</h2>
           <p>
             Connect your mobile application with our full-stack web capabilities:
           </p>
           <ul>
+            <li>
+              <Link href="/services/software-development-nagpur" style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}>
+                Custom Software &amp; SaaS Development in Nagpur
+              </Link> — Backend APIs, administrative dashboards, and database infrastructure powering mobile apps.
+            </li>
             <li>
               <Link href="/services/website-development-nagpur" style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}>
                 Website Development Company in Nagpur
@@ -230,7 +249,7 @@ export default function MobileAppDevelopmentNagpurPage() {
           </ul>
 
           <div style={{ marginTop: '2.5rem', padding: '1.5rem', background: '#f8f9fa', borderRadius: '12px', border: '1px solid #eaeaea' }}>
-            <h4 style={{ margin: '0 0 0.5rem', fontSize: '1.1rem', fontWeight: 700 }}>Looking for App Store Optimization (ASO) or Paid User Acquisition?</h4>
+            <h3 style={{ margin: '0 0 0.5rem', fontSize: '1.1rem', fontWeight: 700 }}>Looking for App Store Optimization (ASO) or Paid User Acquisition?</h3>
             <p style={{ margin: 0, fontSize: '0.925rem', color: '#555', lineHeight: 1.6 }}>
               Bizleap Development specializes exclusively in mobile engineering, architecture, and deployment. For dedicated user acquisition funnels, App Store Optimization (ASO), and paid mobile advertising, explore our sister agency{' '}
               <a 
@@ -245,11 +264,11 @@ export default function MobileAppDevelopmentNagpurPage() {
           </div>
 
           <div className={styles.ctaRow} style={{ marginTop: '3rem' }}>
-            <Link href="/contact" className={styles.primaryCta}>
+            <Link href="/contact?service=mobile-app-development" className={styles.primaryCta}>
               Schedule a Mobile App Strategy Call
             </Link>
-            <Link href="/services" className={styles.secondaryCta}>
-              Explore All Services
+            <Link href="/tools/website-cost-calculator" className={styles.secondaryCta}>
+              Estimate App Budget
             </Link>
           </div>
         </article>

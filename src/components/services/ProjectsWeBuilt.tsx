@@ -56,14 +56,14 @@ export default function ProjectsWeBuilt({ serviceHref, slugs }: ProjectsWeBuiltP
                 />
               </div>
             )}
-            <h4>
+            <h3>
               <Link
                 href={`/work/${project.slug}`}
                 style={{ color: 'inherit', textDecoration: 'underline' }}
               >
                 {project.client} - {project.desc}
               </Link>
-            </h4>
+            </h3>
             <p style={{ margin: '0.5rem 0 0', fontSize: '0.95rem', color: '#666' }}>
               <strong>Industry:</strong> {project.industry}
             </p>

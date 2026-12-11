@@ -7,7 +7,7 @@ import pageStyles from '../page.module.css';
 import Image from 'next/image';
 import FAQSection from '@/components/ui/FAQSection';
 import WorkGallery from '@/components/work/WorkGallery';
-import { SITE_URL, SITE_NAME, BRAND_NAME } from '@/config/site';
+import { SITE_URL, SITE_NAME } from '@/config/site';
 
 export const metadata: Metadata = {
   title: {
@@ -47,19 +47,19 @@ export const metadata: Metadata = {
 const workFaqs = [
   {
     question: 'What types of projects does Bizleap Development build?',
-    answer: 'Our portfolio features a diverse range of builds including high-traffic corporate websites, dynamic e-commerce stores, custom B2B software, and native mobile applications engineered with Next.js and React.',
+    answer: 'Our portfolio features a range of builds including corporate websites, custom e-commerce storefronts, B2B wholesale portals, educational platforms, and web/mobile applications engineered with Next.js, React, and Node.js.',
   },
   {
     question: 'Do you only build websites for clients in Nagpur?',
-    answer: 'No. While we are headquartered in Nagpur, Maharashtra, our portfolio includes successful deployments for brands across Pune, Mumbai, across India, and international markets.',
+    answer: 'No. While we are headquartered in Nagpur, Maharashtra, our portfolio includes builds for brands across Vidarbha, Pune, Mumbai, pan-India, and international markets.',
   },
   {
     question: 'Can you show examples of your e-commerce development?',
-    answer: 'Yes! We have built numerous custom e-commerce platforms for fashion, retail, and B2B clients using modern Next.js and Shopify architectures to maximize speed and sales conversion rates.',
+    answer: 'Yes. We have built custom e-commerce storefronts for fashion, corporate apparel, wholesale pharmacy, fine jewellery, and food brands integrating Razorpay checkout, Prisma/Drizzle PostgreSQL backends, and inventory workflows.',
   },
   {
-    question: 'How do you measure the success of a web project?',
-    answer: 'As an engineering-focused web development company, we measure success by your core business metrics: improved load times, higher search engine visibility, increased lead generation, and better conversion rates.',
+    question: 'How do you approach technical quality on client web projects?',
+    answer: 'We focus on clean TypeScript codebases, mobile responsiveness, server-rendered SEO foundations, payment/API security middleware, and verified functional deliverables tailored to the client scope.',
   },
 ];
 
@@ -70,61 +70,61 @@ export default function WorkPage() {
       {
         '@type': 'CollectionPage',
         '@id': `${SITE_URL}/work/#portfolio`,
-        'name': 'Bizleap Work Portfolio & Case Studies',
-        'url': `${SITE_URL}/work`,
-        'description':
-          'Curated portfolio of modern digital platforms, high-conversion e-commerce stores, and custom software engineered by Bizleap Development.',
-        'creator': {
+        name: 'Bizleap Work Portfolio & Case Studies',
+        url: `${SITE_URL}/work`,
+        description:
+          'Curated portfolio of modern digital platforms, e-commerce storefronts, and custom software engineered by Bizleap Development.',
+        creator: {
           '@type': 'Organization',
           '@id': `${SITE_URL}/#organization`,
-          'name': SITE_NAME,
-          'url': `${SITE_URL}/`,
+          name: SITE_NAME,
+          url: `${SITE_URL}/`,
         },
       },
     ],
   };
 
   return (
-    <main className={styles.main}>
+    <>
       <Navbar />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(workJsonLd) }}
       />
-      
-      <section className={pageStyles.heroSplit} style={{ minHeight: '80vh', backgroundColor: '#f4f4f4' }}>
-        <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
-          <Image 
-            src="/images/266786c3-2fa0-47ec-9795-4d733d8a3982.png" 
-            alt="Bizleap Development Work Hero Background" 
-            fill 
-            className={styles.workHeroImage}
-            priority
-          />
-        </div>
-        <div className={pageStyles.heroSplitGrid} style={{ minHeight: '80vh', alignItems: 'center' }}>
-          <div className={pageStyles.heroSplitLeft} style={{ padding: '0 5vw', justifyContent: 'center', height: '100%', paddingTop: '8rem', background: 'transparent' }}>
-            <Breadcrumbs items={[{ name: 'Our Work', url: '/work' }]} />
-            <h1 className={pageStyles.heroSplitTitle} style={{ fontSize: 'clamp(3.5rem, 7vw, 5.5rem)', marginBottom: '1.5rem', lineHeight: '1' }}>
-              Selected <br /><span className={pageStyles.accent}>Builds.</span>
-            </h1>
-            <p className={pageStyles.heroSplitSubline} style={{ maxWidth: '450px', fontSize: '1.15rem', marginLeft: '0.25rem' }}>
-              A curation of our recent website, app, and e-commerce engineering. Built for impact, shipped to scale.
-            </p>
+      <main className={styles.main}>
+        <section className={pageStyles.heroSplit} style={{ minHeight: '80vh', backgroundColor: '#f4f4f4' }}>
+          <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
+            <Image
+              src="/images/266786c3-2fa0-47ec-9795-4d733d8a3982.png"
+              alt="Bizleap Development Work Hero Background"
+              fill
+              className={styles.workHeroImage}
+              priority
+            />
           </div>
-          <div></div>
-        </div>
-      </section>
+          <div className={pageStyles.heroSplitGrid} style={{ minHeight: '80vh', alignItems: 'center' }}>
+            <div className={pageStyles.heroSplitLeft} style={{ padding: '0 5vw', justifyContent: 'center', height: '100%', paddingTop: '8rem', background: 'transparent' }}>
+              <Breadcrumbs items={[{ name: 'Our Work', url: '/work' }]} />
+              <h1 className={pageStyles.heroSplitTitle} style={{ fontSize: 'clamp(3.5rem, 7vw, 5.5rem)', marginBottom: '1.5rem', lineHeight: '1' }}>
+                Selected <br /><span className={pageStyles.accent}>Builds.</span>
+              </h1>
+              <p className={pageStyles.heroSplitSubline} style={{ maxWidth: '450px', fontSize: '1.15rem', marginLeft: '0.25rem' }}>
+                A curation of our recent website, software, app, and e-commerce engineering. Built to ship, engineered to scale.
+              </p>
+            </div>
+            <div></div>
+          </div>
+        </section>
 
-      <WorkGallery />
+        <WorkGallery />
 
-      <FAQSection 
-        faqs={workFaqs} 
-        title={<>Portfolio <span style={{ color: 'var(--accent-yellow)' }}>FAQs</span></>} 
-        subtitle="Common questions about our past web, app, and e-commerce projects."
-      />
-
+        <FAQSection
+          faqs={workFaqs}
+          title={<>Portfolio <span style={{ color: 'var(--accent-text, #8A6500)' }}>FAQs</span></>}
+          subtitle="Common questions about our past web, app, software, and e-commerce projects."
+        />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }
