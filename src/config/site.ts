@@ -25,13 +25,9 @@ export const ADDRESS = {
   addressCountry: 'IN',
 };
 
-// Verified Google Business Profile URLs & identifiers exclusively for Bizleap Development
-// (Strictly separate from Bizleap INC's Marketing Agency GBP)
-export const GBP_SHARE_URL = 'https://share.google/mGougAJDbMoe8TrzY';
-export const GBP_URL =
-  'https://www.google.com/maps/place/Bizleap+%E2%80%94+Software+Development+%26+IT+Services/@18.4899806,73.8606815,17z/data=!3m1!4b1!4m6!3m5!1s0x295b38ef0cc579b:0x3faa329e11463339!8m2!3d18.4899806!4d73.8606815!16s%2Fg%2F11z8bq4fkp';
-export const GBP_KGMID = '/g/11z8bq4fkp';
-export const GBP_CID = '4587534824906306361';
+// Temporarily held empty until Bizleap Development's GBP (/g/11z8bq4fkp) is corrected in the
+// GBP dashboard from Pune / bizleap.in to the confirmed Nagpur address and bizdevelopment.in
+export const GBP_URL = '';
 
 export const SOCIAL_LINKS = {
   marketingPartner: 'https://www.bizleap.in',

@@ -3,15 +3,14 @@
 > Note: This document summarizes verified public facts from https://www.bizdevelopment.in/ for machine-readable discovery. All project budget brackets are indicative planning estimates subject to written scope confirmation and exclude GST and third-party API/hosting subscriptions.
 
 ## 1. Organization Identity & Three-Domain Ecosystem
-- Company Name: Bizleap INC (Digital Marketing, Advertising, Branding, SEO & Performance Marketing at https://www.bizleap.in/; maintains its own separate Google Business Profile)
+- Company Name: Bizleap INC (Digital Marketing, Advertising, Branding, SEO & Performance Marketing at https://www.bizleap.in/; separate marketing entity)
 - Development Brand: Bizleap Development (BizDevelopment) — https://www.bizdevelopment.in/
-- Bizleap Development Google Business Profile: https://www.google.com/maps/place/Bizleap+%E2%80%94+Software+Development+%26+IT+Services/@18.4899806,73.8606815,17z/data=!3m1!4b1!4m6!3m5!1s0x295b38ef0cc579b:0x3faa329e11463339!8m2!3d18.4899806!4d73.8606815!16s%2Fg%2F11z8bq4fkp | Share URL: https://share.google/mGougAJDbMoe8TrzY (Category: Software company; Hours: Open 24 hours Monday–Sunday on GBP; Knowledge Graph MID: /g/11z8bq4fkp; CID: 4587534824906306361 — exclusively represents Bizleap Development)
 - Official Address: 2, Wardha Rd, Opposite Sai Mandir, Sawarkar Nagar, Gajanan Nagar, Nagpur, Maharashtra 440015, India
 - Regional Service Coverage: Nagpur, Wardha, Amravati, Chandrapur, Akola, Yavatmal, Bhandara, Gondia (Vidarbha), Maharashtra (including Pune and Mumbai), and PAN-India remote delivery.
-- Contact Channels: Primary Engineering Inquiry +91 70970 95152, Project Consultation +91 93071 98119, WhatsApp https://wa.me/918128121004, Email bizleapinc@gmail.com
+- Contact Channels: +91 70970 95152, +91 93071 98119, WhatsApp https://wa.me/918128121004, Email bizleapinc@gmail.com
 - Ecosystem Separation:
-  1. Website Development, Software Development, Mobile App Development, E-Commerce Development & IT Services (Bizleap Development): https://www.bizdevelopment.in/ | GBP Share: https://share.google/mGougAJDbMoe8TrzY | Google Maps: https://www.google.com/maps/place/Bizleap+%E2%80%94+Software+Development+%26+IT+Services/@18.4899806,73.8606815,17z/data=!3m1!4b1!4m6!3m5!1s0x295b38ef0cc579b:0x3faa329e11463339!8m2!3d18.4899806!4d73.8606815!16s%2Fg%2F11z8bq4fkp
-  2. Digital Marketing, Advertising, Branding, SEO & Performance Marketing (Bizleap INC): https://www.bizleap.in/ (separate Google Business Profile identity)
+  1. Website Development, Software Development, Mobile App Development, E-Commerce Development & IT Services (Bizleap Development): https://www.bizdevelopment.in/
+  2. Digital Marketing, Advertising, Branding, SEO & Performance Marketing (Bizleap INC): https://www.bizleap.in/
   3. Technical Contributor & Performance Marketer (Praveer Tarudkar): https://praveertarudkar.in/ (canonical `@id`: https://praveertarudkar.in/#person; author page: https://www.bizleap.in/authors/praveer-tarudkar)
 
 ## 2. Core Engineering Services & Planning Brackets
