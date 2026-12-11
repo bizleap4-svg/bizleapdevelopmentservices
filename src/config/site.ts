@@ -25,8 +25,10 @@ export const ADDRESS = {
   addressCountry: 'IN',
 };
 
-// Leave GBP_URL empty until the exact verified Google Business Profile link is provided by owner
-export const GBP_URL = '';
+// Verified Google Business Profile public share URL & Knowledge Graph MID exclusively for Bizleap Development
+// (Separate from Bizleap INC's digital marketing Google Business Profile)
+export const GBP_URL = 'https://share.google/mGougAJDbMoe8TrzY';
+export const GBP_KGMID = '/g/11z8bq4fkp';
 
 export const SOCIAL_LINKS = {
   marketingPartner: 'https://www.bizleap.in',

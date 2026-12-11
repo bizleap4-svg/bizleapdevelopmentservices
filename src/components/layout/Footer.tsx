@@ -10,6 +10,7 @@ import {
   WHATSAPP_URL,
   WHATSAPP_DISPLAY,
   ADDRESS,
+  GBP_URL,
   SOCIAL_LINKS,
 } from '@/config/site';
 import { TrackedAnchor } from '@/components/analytics/TrackedLink';
@@ -104,10 +105,24 @@ export default function Footer() {
             </TrackedAnchor>
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', marginTop: '0.5rem', color: 'var(--muted-grey)' }}>
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '4px' }} aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-              <p style={{ margin: 0, fontSize: '0.95rem', lineHeight: 1.6 }}>
-                {ADDRESS.streetAddress},<br />
-                {ADDRESS.addressLocality}, {ADDRESS.addressRegion} {ADDRESS.postalCode}
-              </p>
+              <div>
+                <p style={{ margin: 0, fontSize: '0.95rem', lineHeight: 1.6 }}>
+                  {ADDRESS.streetAddress},<br />
+                  {ADDRESS.addressLocality}, {ADDRESS.addressRegion} {ADDRESS.postalCode}
+                </p>
+                {GBP_URL && (
+                  <TrackedAnchor
+                    href={GBP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    eventName="cta_click"
+                    eventParams={{ location: 'footer', label: 'gbp_maps_listing' }}
+                    style={{ display: 'inline-block', marginTop: '0.35rem', fontSize: '0.9rem', fontWeight: 600, color: '#111111', textDecoration: 'underline' }}
+                  >
+                    Bizleap Development on Google Maps ↗
+                  </TrackedAnchor>
+                )}
+              </div>
             </div>
           </div>
         </div>

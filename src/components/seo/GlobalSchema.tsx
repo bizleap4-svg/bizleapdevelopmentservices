@@ -66,7 +66,6 @@ export default function GlobalSchema() {
         sameAs: [
           SOCIAL_LINKS.instagram,
           SOCIAL_LINKS.linkedin,
-          ...(GBP_URL ? [GBP_URL] : []),
         ],
         contactPoint: [
           {
@@ -103,8 +102,8 @@ export default function GlobalSchema() {
       {
         '@type': ['LocalBusiness', 'ProfessionalService'],
         '@id': `${SITE_URL}/#professionalservice`,
-        name: `${WEBSITE_NAME} by Bizleap`,
-        alternateName: ALT_BRAND_NAME,
+        name: BRAND_NAME,
+        alternateName: [WEBSITE_NAME, `${WEBSITE_NAME} by Bizleap`],
         image: `${SITE_URL}/images/bizleap_laptop_mockup.jpg`,
         url: `${SITE_URL}/`,
         telephone: CONTACT_PHONE_ALT_CLEAN,
@@ -120,8 +119,6 @@ export default function GlobalSchema() {
           url: SOCIAL_LINKS.marketingPartner,
         },
         sameAs: [
-          SOCIAL_LINKS.instagram,
-          SOCIAL_LINKS.linkedin,
           ...(GBP_URL ? [GBP_URL] : []),
         ],
         ...(GBP_URL ? { hasMap: GBP_URL } : {}),

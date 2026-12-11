@@ -5,8 +5,9 @@
 - Extended Factual Reference: https://www.bizdevelopment.in/llms-full.txt
 
 ## Organization & Ecosystem
-- Company Name: Bizleap INC (marketing & parent portal at https://www.bizleap.in)
+- Company Name: Bizleap INC (marketing & parent portal at https://www.bizleap.in; maintains a separate Google Business Profile)
 - Development Brand: Bizleap Development (BizDevelopment at https://www.bizdevelopment.in/)
+- Bizleap Development Google Business Profile: https://share.google/mGougAJDbMoe8TrzY (Knowledge Graph MID: /g/11z8bq4fkp — dedicated to Bizleap Development only)
 - Official Address: 2, Wardha Rd, Opposite Sai Mandir, Sawarkar Nagar, Gajanan Nagar, Nagpur, Maharashtra 440015, India
 - Contact Email: bizleapinc@gmail.com
 - Phone: +91 70970 95152 / +91 93071 98119

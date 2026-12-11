@@ -6,7 +6,8 @@ import { TrackedAnchor } from '@/components/analytics/TrackedLink';
 import ContactForm from './ContactForm';
 import {
   SITE_URL,
-  SITE_NAME,
+  BRAND_NAME,
+  WEBSITE_NAME,
   LEGAL_NAME,
   CONTACT_PHONE,
   CONTACT_PHONE_CLEAN,
@@ -16,6 +17,7 @@ import {
   WHATSAPP_URL,
   CONTACT_EMAIL,
   ADDRESS,
+  GBP_URL,
   SOCIAL_LINKS,
 } from '@/config/site';
 import styles from '../services/service-page.module.css';
@@ -54,13 +56,20 @@ export default function ContactPage() {
       '@id': `${SITE_URL}/#website`,
     },
     mainEntity: {
-      '@type': 'Organization',
-      '@id': `${SITE_URL}/#organization`,
-      name: SITE_NAME,
-      legalName: LEGAL_NAME,
+      '@type': ['LocalBusiness', 'ProfessionalService'],
+      '@id': `${SITE_URL}/#professionalservice`,
+      name: BRAND_NAME,
+      alternateName: WEBSITE_NAME,
       url: `${SITE_URL}/`,
       telephone: CONTACT_PHONE_ALT_CLEAN,
       email: CONTACT_EMAIL,
+      parentOrganization: {
+        '@type': 'Organization',
+        '@id': SOCIAL_LINKS.parentOrgId,
+        name: LEGAL_NAME,
+        url: SOCIAL_LINKS.marketingPartner,
+      },
+      ...(GBP_URL ? { sameAs: [GBP_URL], hasMap: GBP_URL } : {}),
       address: {
         '@type': 'PostalAddress',
         streetAddress: ADDRESS.streetAddress,
@@ -102,13 +111,27 @@ export default function ContactPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
               <div>
                 <strong style={{ display: 'block', fontSize: '0.85rem', color: '#595959', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.35rem' }}>
-                  Headquarters &amp; Office
+                  Engineering Office &amp; Location
                 </strong>
                 <p style={{ margin: 0, fontSize: '1.05rem', lineHeight: 1.6, color: '#111' }}>
-                  <strong>{LEGAL_NAME}</strong><br />
+                  <strong>{BRAND_NAME}</strong> ({LEGAL_NAME})<br />
                   {ADDRESS.streetAddress}<br />
                   {ADDRESS.addressLocality}, {ADDRESS.addressRegion} {ADDRESS.postalCode}, India
                 </p>
+                {GBP_URL && (
+                  <p style={{ margin: '0.5rem 0 0', fontSize: '0.95rem' }}>
+                    <TrackedAnchor
+                      href={GBP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      eventName="cta_click"
+                      eventParams={{ location: 'contact_sidebar', label: 'gbp_maps_listing' }}
+                      style={{ color: '#111', fontWeight: 600, textDecoration: 'underline' }}
+                    >
+                      View Bizleap Development on Google Maps ↗
+                    </TrackedAnchor>
+                  </p>
+                )}
               </div>
 
               <div>
